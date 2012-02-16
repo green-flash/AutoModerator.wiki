@@ -1,5 +1,7 @@
 This page lists the current features and capabilities of AutoModerator. All capabilities are optional, and configurable on a per-subreddit basis, so each subreddit can have their own individual settings.
 
+For a list of features I plan to implement, see [[Planned Features]].
+
 # General capabilities
 
 * **Automatic removals/approvals** - Watch the "new", "spam" and "reports" pages of a subreddit, and approve or remove comments and/or submissions based on defined criteria (see below for more detail and what types of criteria are available). Includes "confirming" removals in spam queue, for things that were already spam-filtered. Keeps a full log of actions taken and the cause of each (will eventually be shown in web interface).
