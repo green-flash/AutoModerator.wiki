@@ -4,7 +4,7 @@ For a list of features I plan to implement, see [[Planned Features]].
 
 # General capabilities
 
-* **Automatic removals/approvals** - Watch the "new", "spam" and "reports" pages of a subreddit, and approve or remove comments and/or submissions based on defined criteria (see below for more detail and what types of criteria are available). Includes "confirming" removals in spam queue, for things that were already spam-filtered. Keeps a full log of actions taken and the cause of each (will eventually be shown in web interface).
+* **Automatic removals/approvals** - Watch any of the "new", "spam", "reports", and "comments" pages of a subreddit, and approve or remove comments and/or submissions based on defined criteria (see below for more detail and what types of criteria are available). Includes "confirming" removals in spam queue, for things that were already spam-filtered. Keeps a full log of actions taken and the cause of each (will eventually be shown in web interface).
 * **Approval/removal reason commenting** - Can leave a (distinguished) comment in response to any item approved or removed, explaining the reason for the action. An optional "check all conditions" mode will post a comment showing *all* conditions that were matched, instead of stopping as soon as one is matched. This can be important in strict subreddits, so that submitters know all the errors they need to correct before submitting again.
 * **Mod-mail responding** - If any submitters that get filtered send a message to the mods before the bot approves their submission, it will respond to their mod-mail.
 * **Report threshold alerts** - Send a mod-mail alert when any item reaches a defined number of reports.
