@@ -18,7 +18,7 @@ For a list of features I plan to implement, see [[Planned Features]].
 * Removal conditions "trump" approval conditions. That is, the bot will never approve something that also matches a removal condition.
 * The bot will never approve anything that has already been removed by another moderator.
 
-### Submissions
+### Criteria for submissions only
 
 * Title
 * Domain
@@ -29,11 +29,11 @@ For a list of features I plan to implement, see [[Planned Features]].
 * Original description for embedded media
 * The name of the image macro (currently supports quickmeme and memegenerator)
 
-### Comments
+### Criteria for comments only
 
 * Comment text
 
-### Both
+### Criteria for submissions and comments
 
 * Username of the poster
 * User's account age (in days)
