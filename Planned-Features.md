@@ -1,4 +1,4 @@
-Just a place for me to keep notes about things I'm intending to implement.
+Just a place for me to keep notes about things I'm intending to implement. Items in ~~strikethrough~~ have already been implemented.
 
 ### Simple
 
