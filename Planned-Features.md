@@ -3,9 +3,9 @@ Just a place for me to keep notes about things I'm intending to implement. Items
 ### Simple
 
 * Option to send a PM about why a post was removed instead of posting a comment.
-* Explicit check for "is user shadowbanned?"
 * Support "alert" actions on conditions
 * Allow per-subreddit customization of the messages before/after the reason list, if they're using `check_all_conditions`.
+* ~~Explicit check for "is user shadowbanned?"~~
 * ~~Add checking the comments page as well - should probably have a per-subreddit setting to decide if you want to apply removal/approval conditions to **all** comments, or just **reported** ones. In higher-traffic subreddits watching the all-comments feed could be infeasible?~~
 * ~~Respond to mod-mail if one was sent before post was approved.~~
 * ~~Allow setting conditions on the body-text of self-posts.~~
