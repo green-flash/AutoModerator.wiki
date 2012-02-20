@@ -43,3 +43,4 @@ For a list of features I plan to implement, see [[Planned Features]].
 * User's flair text
 * User's flair CSS class
 * Whether the user has reddit gold
+* Whether the user is shadowbanned
