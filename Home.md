@@ -27,7 +27,7 @@ For a list of features I plan to implement, see [[Planned Features]].
 * Author name for embedded media (e.g. allows setting conditions on the *YouTube channel*, not just the reddit user)
 * Original title for embedded media
 * Original description for embedded media
-* The name of the image macro (currently supports quickmeme and memegenerator)
+* The name of the image macro (currently supports quickmeme.com/qkme.me, memegenerator.net, and troll.me)
 
 ### Criteria for comments only
 
