@@ -7,6 +7,8 @@ Just a place for me to keep notes about things I'm intending to implement.
 * Option to send a PM about why a post was removed instead of posting a comment.
 * Support "alert" actions on conditions.
 * Support "report" action in addition to approve/remove.
+* Allow setting conditions with a defined expiry time - would allow for things like temporary shadowbans.
+* Edit subreddit CSS to show some indicator of auto-reapproval mode + number of cleared reports?
 * Allow per-subreddit customization of more messages (the "disclaimer", before/after the reason list for `check_all_conditions`, the alert message, etc.).
 
 ### Complex
