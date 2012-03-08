@@ -2,6 +2,7 @@ Just a place for me to keep notes about things I'm intending to implement.
 
 ### Simple
 
+* A "both" type for condition subjects, mostly useful for things like auto-removing all shadowbanned submissions+comments, so you don't need two rules.
 * A second report threshold that will trigger an auto-removal instead of just an alert
 * Alerting report/time threshold for posts already in auto-reapprove mode
 * Option to send a PM about why a post was removed instead of posting a comment.
