@@ -5,10 +5,10 @@ For a list of features I plan to implement, see [[Planned Features]].
 # General capabilities
 
 * **Automatic removals/approvals** - Watch any of the "new", "spam", "reports", and "comments" pages of a subreddit, and approve or remove comments and/or submissions based on defined criteria (see below for more detail and what types of criteria are available). Includes "confirming" removals in spam queue, for things that were already spam-filtered. Keeps a full log of actions taken and the cause of each (will eventually be shown in web interface).
-* **Approval/removal reason commenting** - Can leave a (distinguished) comment in response to any item approved or removed, explaining the reason for the action. An optional "check all conditions" mode will post a comment showing *all* conditions that were matched, instead of stopping as soon as one is matched. This can be important in strict subreddits, so that submitters know all the errors they need to correct before submitting again.
+* **Automatic alerts** - Can also send a mod-mail "alert" when anything matching certain criteria is seen in any of the queues. Allows you to receive a notification when something significant happens, but not necessarily have it removed or approved automatically.
+* **Approval/removal reason commenting/messaging** - Can either leave a (distinguished) comment in response to any item approved or removed, or message the submitter, explaining the reason for the action. An optional "check all conditions" mode will build a comment showing *all* conditions that were matched, instead of stopping as soon as one is matched. This can be important in strict subreddits, so that submitters know all the errors they need to correct before submitting again. Alternatively, the reason message can be sent to the mod-mail, to let the mods know that an action was taken and why.
 * **Mod-mail responding** - If any submitters that get filtered send a message to the mods before the bot approves their submission, it will respond to their mod-mail.
-* **Report threshold alerts** - Send a mod-mail alert when any item reaches a defined number of reports.
-* **Auto-reapprovals** - Automatically re-approve any submissions that were previously approved by a human moderator. Keeps track of the total number of reports that have been "cleared" this way, as well as the time period over which they were cleared (not yet implemented, but will allow for alerting if something starts being reported a lot while already in auto-reapproval mode). 
+* **Auto-reapprovals** - Automatically re-approve any submissions that were previously approved by a human moderator. Keeps track of the total number of reports that have been "cleared" this way, as well as the time period over which they were cleared. 
 
 # More About Conditions
 
@@ -44,3 +44,4 @@ For a list of features I plan to implement, see [[Planned Features]].
 * User's flair CSS class
 * Whether the user has reddit gold
 * Whether the user is shadowbanned
+* The number of reports on the item
