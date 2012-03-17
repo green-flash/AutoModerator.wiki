@@ -12,6 +12,7 @@ Just a place for me to keep notes about things I'm intending to implement.
 * Allow setting conditions with a defined expiry time - would allow for things like temporary shadowbans.
 * Edit subreddit CSS to show some indicator of auto-reapproval mode + number of cleared reports?
 * Allow per-subreddit customization of more messages (the "disclaimer", before/after the reason list for `check_all_conditions`, the alert message, etc.).
+* Support SQLite properly without a code edit being necessary
 
 ### Complex
 
