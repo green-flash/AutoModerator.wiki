@@ -18,6 +18,16 @@ For a list of features I plan to implement, see [[Planned Features]].
 * Removal conditions "trump" approval conditions. That is, the bot will never approve something that also matches a removal condition.
 * The bot will never approve anything that has already been removed by another moderator.
 
+### Criteria for submissions and comments
+
+* The number of reports on the item
+* Username of the poster
+* User's account age (in days)
+* User's link karma, comment karma, or combined karma
+* User's flair text, or flair CSS class
+* Whether the user has reddit gold
+* Whether the user is shadowbanned
+
 ### Criteria for submissions only
 
 * Title
@@ -32,16 +42,3 @@ For a list of features I plan to implement, see [[Planned Features]].
 ### Criteria for comments only
 
 * Comment text
-
-### Criteria for submissions and comments
-
-* Username of the poster
-* User's account age (in days)
-* User's link karma
-* User's comment karma
-* User's combined karma
-* User's flair text
-* User's flair CSS class
-* Whether the user has reddit gold
-* Whether the user is shadowbanned
-* The number of reports on the item
