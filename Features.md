@@ -23,6 +23,7 @@ For a list of features I plan to implement, see [[Planned Features]].
 * The number of reports on the item
 * Username of the poster
 * User's account age (in days)
+* User's account rank (approved submitter or moderator)
 * User's link karma, comment karma, or combined karma
 * User's flair text, or flair CSS class
 * Whether the user has reddit gold
