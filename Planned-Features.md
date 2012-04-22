@@ -2,7 +2,6 @@ Just a place for me to keep notes about things I'm intending to implement.
 
 ### Simple
 
-* Add "set link flair" action.
 * Add a column to conditions to explicitly define whether the user conditions are "less than" or "greater than", instead of implying it from the action type
 * Change AutoReapprovals table to something like ReportHistory and keep track even on things that were approved but not due to auto-reapproval. This is for situations like a subreddit having the bot clear all reports, but still wants an alert when the total number of reports has reached a threshold.
 * Support "report" action in addition to approve/remove.
