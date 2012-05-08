@@ -8,6 +8,7 @@ Just a place for me to keep notes about things I'm intending to implement.
 * Support "ban" action.
 * Allow setting conditions with a defined expiry time - would allow for things like temporary shadowbans.
 * Auto-responses to mod-mail matching conditions.
+* Ability to check if the submitter has already been submitted to /r/reportthespammers and has some minimum number of upvotes?
 * Compare username to domain? - often a spammer indication
 * Edit subreddit CSS to show some indicator of auto-reapproval mode + number of cleared reports?
 * Allow per-subreddit customization of more messages (the "disclaimer", before/after the reason list for `check_all_conditions`, the alert message, etc.).
