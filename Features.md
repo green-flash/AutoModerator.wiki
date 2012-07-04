@@ -1,5 +1,7 @@
 This page lists the current features and capabilities of AutoModerator. All capabilities are optional, and configurable on a per-subreddit basis, so each subreddit can have their own individual settings.
 
+For practical examples of how these capabilities are often applied, see [[Common Uses]].
+
 For a list of features I plan to implement, see [[Planned Features]].
 
 # General capabilities
