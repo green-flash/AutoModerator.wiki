@@ -9,6 +9,7 @@ This page lists the most common things AutoModerator is configured to do for sub
 * Ban a domain from the subreddit completely
 * Remove submissions where the title contains certain words or phrases
 * Remove all image/meme posts
+* Remove submissions where the title does NOT match a certain pattern - for subreddits that have required "tags" or strict title style rules
 * Automatically approve all self-posts or all submissions from certain "white-listed" domains
 * Automatically remove comments containing links to certain sites - blocks piracy-related links, affiliate links, etc.
 * Automatically remove the strange "asian guy + white girl" comment spam
