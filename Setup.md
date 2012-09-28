@@ -1,7 +1,6 @@
 # Requirements
-* [mellort / bboe's Python Reddit API Wrapper (PRAW)](http://pypi.python.org/pypi/praw) - at least version 1.0.1
-* [Flask (for future web interface)](http://pypi.python.org/pypi/Flask)
-* [Flask-SQLAlchemy](http://pypi.python.org/pypi/Flask-SQLAlchemy)
+* [mellort / bboe's Python Reddit API Wrapper (PRAW)](http://pypi.python.org/pypi/praw)
+* [SQLAlchemy](http://pypi.python.org/pypi/SQLAlchemy)
 * [BeautifulSoup](http://pypi.python.org/pypi/BeautifulSoup)
 
 # Setup
