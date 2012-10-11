@@ -11,8 +11,7 @@ Just a place for me to keep notes about things I'm intending to implement.
 * Ability to check if the submitter has already been submitted to /r/reportthespammers and has some minimum number of upvotes?
 * Compare username to domain? - often a spammer indication
 * Edit subreddit CSS to show some indicator of auto-reapproval mode + number of cleared reports?
-* Allow per-subreddit customization of more messages (the "disclaimer", before/after the reason list for `check_all_conditions`, the alert message, etc.).
-* Support SQLite properly without a code edit being necessary
+* Allow per-subreddit customization of more messages (the "disclaimer", the alert message, etc.).
 
 ### Complex
 
