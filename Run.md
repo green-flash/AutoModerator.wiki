@@ -3,9 +3,11 @@ There are several ways to run Automoderator.
 # Cron
 
 Run every 5 minutes, with logging:
+
     */5 * * * * python modbot.py 2>&1 >> /var/log/modbot.log
 
 Run every 3 minutes, except between the hours of 0100 and 0600 at every 7 minutes, with logging:
+
     */3 06-01 * * * python modbot.py 2>&1 >> /var/log/modbot.log
     */7 01-06 * * * python modbot.py 2>&1 >> /var/log/modbot.log
 
