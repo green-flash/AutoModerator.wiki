@@ -4,7 +4,6 @@ Just a place for me to keep notes about things I'm intending to implement.
 
 * Add a column to conditions to explicitly define whether the user conditions are "less than" or "greater than", instead of implying it from the action type
 * Change AutoReapprovals table to something like ReportHistory and keep track even on things that were approved but not due to auto-reapproval. This is for situations like a subreddit having the bot clear all reports, but still wants an alert when the total number of reports has reached a threshold.
-* Support "report" action in addition to approve/remove.
 * Support "ban" action.
 * Allow setting conditions with a defined expiry time - would allow for things like temporary shadowbans.
 * Auto-responses to mod-mail matching conditions.
