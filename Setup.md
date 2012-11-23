@@ -3,7 +3,7 @@
 * [SQLAlchemy](http://pypi.python.org/pypi/SQLAlchemy) and a Python database driver:
   * [Psycopg for PostgreSQL](http://wiki.postgresql.org/wiki/Psycopg)
   * [MySQL-python for MySQL](http://pypi.python.org/pypi/MySQL-python/1.2.3)
-* [BeautifulSoup](http://pypi.python.org/pypi/BeautifulSoup)
+* [BeautifulSoup](http://pypi.python.org/pypi/beautifulsoup4)
 
 # Setup
 
