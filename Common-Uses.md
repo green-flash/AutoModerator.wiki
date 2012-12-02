@@ -8,6 +8,7 @@ This page lists the most common things AutoModerator is configured to do for sub
 * Confirm removal on all submissions and comments made by shadowbanned users - stops them from clogging up the modqueue
 * Ban a domain from the subreddit completely
 * Remove submissions where the title contains certain words or phrases
+* Automatically report submissions or comments containing certain words or phrases
 * Remove all image/meme posts
 * Remove submissions where the title does NOT match a certain pattern - for subreddits that have required "tags" or strict title style rules
 * Automatically approve all self-posts or all submissions from certain "white-listed" domains
