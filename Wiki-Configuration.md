@@ -9,7 +9,8 @@ This page fully describes the capabilities of AutoModerator and syntax necessary
 * Conditions do not necessarily need to be indented, but if you indent with 4 spaces, the appearance will be nicer when viewing the page.
 * AutoModerator is not case-sensitive. "TIL" will match both "TIL" and "til".
 * Anything after # on a line is considered a comment and will not be read.
-* Most definitions for what to match should be in the form of a list, which is enclosed by `[` and `]` and comma-separated. If you need to use any special characters in a list item, please enclose it by quotes or double-quotes (if using regex, you should almost always quote each item).
+* Most definitions for what to match should be in the form of a list, which is enclosed by `[` and `]` and comma-separated.
+* If you need to use any special characters in a value (list item), please enclose it by quotes or double-quotes (if using regex, you should almost always quote each item).
 
 ## Match subjects
 
