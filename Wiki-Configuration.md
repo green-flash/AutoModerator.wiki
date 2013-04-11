@@ -5,7 +5,7 @@ This page fully describes the capabilities of AutoModerator and syntax necessary
 ## General (important) information
 
 * Conditions are defined using YAML. Please see [the official spec](http://www.yaml.org/spec/1.2/spec.html#Preview) for full syntax information.
-* Conditions must be separated by a line containing only three hyphens `---`.
+* Multiple conditions must be separated by a line containing only three hyphens `---`.
 * Conditions do not necessarily need to be indented, but if you indent with 4 spaces, the appearance will be nicer when viewing the page.
 * AutoModerator is not case-sensitive. "TIL" will match both "TIL" and "til".
 * Anything after # on a line is considered a comment and will not be read.
