@@ -10,11 +10,11 @@ This page fully describes the capabilities of AutoModerator and syntax necessary
 
 * Conditions are defined using YAML. Please see [the official spec](http://www.yaml.org/spec/1.2/spec.html#Preview) for full syntax information.
 * Multiple conditions must be separated by a line containing only three hyphens `---`.
-* Conditions do not necessarily need to be indented, but if you indent with 4 spaces, the appearance will be nicer when viewing the page.
+* Conditions do not necessarily need to be indented, but if you indent with 4 spaces, the appearance will be much nicer when viewing the wiki page.
 * AutoModerator is not case-sensitive. "TIL" will match both "TIL" and "til".
 * Anything after # on a line is considered a comment and will not be read.
 * Most definitions for what to match should be in the form of a list, which is enclosed by `[` and `]` and comma-separated.
-* If you need to use any special characters in a value (list item), please enclose it by quotes or double-quotes (if using regex, you should almost always quote each item).
+* If you need to use any special characters (almost anything except a letter, number, space, `-`, `_`, or `.`) in a list item, please enclose it with quotes or double-quotes (if using regex, you should almost always quote each item).
 
 ## Match subjects
 
@@ -109,7 +109,7 @@ To remove anything that gets at least 5 reports:
 
 What action to take on any matched item.
 
-Allowed values: `approve`, `remove`, `spam`
+Allowed values: `approve`, `remove`, `spam`, `report`
 
 ### `link_flair_text`, `link_flair_class`, `user_flair_text`, `user_flair_class`
 
@@ -125,7 +125,7 @@ Give user flair with "karmawhore" text and "kw" class to anyone that posts a sub
 
 ### `regex`
 
-Whether the match values are interpreted as literal strings or regular expressions. For example, with `regex: true`, "wut?" will match either "wut" or "wu". With `regex: false`, it would match only exactly "wut?".
+Whether the match values are interpreted as literal strings or regular expressions. For example, with `regex: true`, "wut?" will match either "wut" or "wu". With `regex: false`, it would match only exactly "wut?". **If you are using regex, the match value(s) should almost certainly be quoted.**
 
 #### Example
 
