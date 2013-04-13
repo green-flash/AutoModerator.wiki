@@ -29,7 +29,7 @@ Allowed subjects:
 * `body` - matches against either a self-post's text, or a comment's text
 * `media_user` - matches against the user name on the embedded media site (YouTube user, etc.)
 * `media_title` - matches against the title of the embedded media (YouTube video title, etc.)
-* `media_title` - matches against the description of the embedded media (YouTube video description, etc.)
+* `media_description` - matches against the description of the embedded media (YouTube video description, etc.)
 * `author_flair_text` - matches against the author's flair text
 * `author_flair_css_class` - matches against the author's flair css class
 
