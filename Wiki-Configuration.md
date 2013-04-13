@@ -1,3 +1,7 @@
+# !!! WARNING - THIS PAGE IS A WORK IN PROGRESS - YOU PROBABLY WEREN'T SUPPOSED TO FIND IT YET !!!
+
+*This page is meant for future instructions for configuring AutoModerator, but it's also currently a planning document for things I still need to implement. Some of the stuff on here may work, some may not. It's definitely best to check with Deimorz first.*
+
 # Wiki Configuration
 
 This page fully describes the capabilities of AutoModerator and syntax necessary to configure it through a wiki page. To enable AutoModerator in your subreddit, please see Initial Wiki Setup. To see some common conditions that can probably be copy-pasted and modified for most needs, please see Common Wiki Conditions.
