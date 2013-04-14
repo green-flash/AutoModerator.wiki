@@ -41,6 +41,15 @@ Or to look for phrases in a title:
 
     title: [cake day, upvote, doing it right]
 
+## Match modifiers
+
+These are modifiers that can be applied to each match target individually that change how the matching is performed. They are specified as list items in a sub-dictionary. Please see the examples below.
+
+Allowed match modifiers:
+
+* `inverse` - Makes it so the match will be true if the pattern does **not** match.
+* `regex` - Interprets the match values as regular expressions instead of literal strings. For example, with `regex` modifier specified, "wut?" will match either "wut" or "wu". With `regex: false`, it would match only exactly "wut?". **If you are using regex, the match value(s) should almost certainly be quoted.**
+
 ## User conditions
 
 User conditions are conditions that must be met by the poster (in addition to the match subject, if any) for the condition to be considered "matched". They are specified as a sub-dictionary, which must also include whether a particular condition is "less than" or "greater than" for most possibilities. Please see the examples below.
@@ -122,16 +131,3 @@ Give user flair with "karmawhore" text and "kw" class to anyone that posts a sub
     title: my girlfriend
     user_flair_text: karmawhore
     user_flair_class: kw
-
-### `regex`
-
-Whether the match values are interpreted as literal strings or regular expressions. For example, with `regex: true`, "wut?" will match either "wut" or "wu". With `regex: false`, it would match only exactly "wut?". **If you are using regex, the match value(s) should almost certainly be quoted.**
-
-#### Example
-
-Remove any comment including "lol", allowing the 'o' to be repeated any number of times:
-
-    type: comment
-    body: "lo+l"
-    regex: true
-    action: remove
