@@ -64,9 +64,11 @@ Allowed user conditions:
 * `combined_karma` - The user's combined karma (link karma + comment karma)
 * `is_gold` - Whether the user has reddit gold
 * `is_shadowbanned` - Whether the user is shadowbanned
-* `account_rank` - One of `normal`, `contributor` (approved submitter) or `moderator`
+* `rank` - One of `normal`, `contributor` (approved submitter) or `moderator`
 
 In addition, when specifying multiple user conditions, you may specify `must_satisfy` with a value of either `any` or `all` (defaults to `all`). If `all`, the user must satisfy *all* of the user conditions for it to be a match. If `any`, the user must satisfy only *one* of the user conditions for it to be a match.
+
+For non-boolean conditions (everything that doesn't start with `is_`), you must specify the value as a quoted string starting with either `<` or `>`, depending if you want to match users above or below that threshold.
 
 #### Examples
 
@@ -74,8 +76,8 @@ To spam any YouTube submission from a user that is either less than a week old o
 
     domain: [youtube.com, youtu.be]
     user_conditions:
-        comment_karma: < 10
-        account_age: < 7
+        comment_karma: "< 10"
+        account_age: "< 7"
         must_satisfy: any
     action: spam
 
@@ -83,8 +85,8 @@ To approve any submission made by a user that's both over a year old and has ove
 
     type: submission
     user_conditions:
-        account_age: > 365
-        combined_karma: > 1000
+        account_age: "> 365"
+        combined_karma: "> 1000"
     action: approve
 
 ## Other variables and allowed values
@@ -97,7 +99,7 @@ Allowed values: `both`, `submission`, or `comment`.
 
 #### Example
 
-To remove only comments posted by user Deimorz:
+To remove comments but not submissions posted by user Deimorz:
 
     type: comment
     user: Deimorz
@@ -124,7 +126,7 @@ Allowed values: `approve`, `remove`, `spam`, `report`
 
 ### `link_flair_text`, `link_flair_class`, `user_flair_text`, `user_flair_class`
 
-If the condition is matched, flair to set on either the submission or the user that posted the submission/comment.
+If the condition is matched, flair to set on the submission and/or the user that posted the submission/comment.
 
 #### Example
 
