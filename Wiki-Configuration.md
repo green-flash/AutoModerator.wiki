@@ -8,6 +8,10 @@ Note - remember to update install instructions that they *must* use the version 
 
 This page fully describes the capabilities of AutoModerator and syntax necessary to configure it through a wiki page. To enable AutoModerator in your subreddit, please see Initial Wiki Setup. To see some common conditions that can probably be copy-pasted and modified for most needs, please see Common Wiki Conditions.
 
+## Random notes for now
+
+* Something like `{,100}` doesn't work for some reason, must be `{0,100}`
+
 ## General (important) information
 
 * Conditions are defined using YAML. Please see [the official spec](http://www.yaml.org/spec/1.2/spec.html#Preview) for full syntax information.
