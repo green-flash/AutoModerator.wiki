@@ -25,7 +25,7 @@ Submissions from common streaming domains.
 
 Submissions from common video sites.
 
-    domain: domain: [youtube.com, youtu.be, vimeo.com, dailymotion.com, liveleak.com]
+    domain: [youtube.com, youtu.be, vimeo.com, dailymotion.com, liveleak.com]
 
 ## standard: meme generator sites
 
