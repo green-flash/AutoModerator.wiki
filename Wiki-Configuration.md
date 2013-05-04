@@ -4,11 +4,7 @@
 
 ## Wiki Configuration
 
-This page fully describes the capabilities of AutoModerator and syntax necessary to configure it through a wiki page. To enable AutoModerator in your subreddit, please see [[Initial Wiki Setup]]. To see common conditions that can be copy-pasted and modified for most needs, please see [[Common Wiki Conditions]].
-
-## Random notes for now
-
-* remember to update install instructions that they *must* use the version of pyre2 from github: https://github.com/axiak/pyre2 - the one in pypi is broken.
+This page fully describes the capabilities of AutoModerator and syntax necessary to configure it through a wiki page. To enable AutoModerator in your subreddit, please see [[Initial Wiki Setup]]. For common conditions that can be copy-pasted and modified for most needs, please see [[Common Wiki Conditions]].
 
 ## Important information
 
@@ -241,3 +237,7 @@ To remove anything that gets at least 5 reports:
 ### `is_reply`
 
 Whether the comment is a top-level comment or not. If `false`, will match only top-level comments. If `true`, will match everything *except* top-level comments.
+
+## Random notes for now
+
+* remember to update install instructions that they *must* use the version of pyre2 from github: https://github.com/axiak/pyre2 - the one in pypi is broken.
