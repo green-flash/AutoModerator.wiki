@@ -4,26 +4,41 @@
 
 ## Wiki Configuration
 
-This page fully describes the capabilities of AutoModerator and syntax necessary to configure it through a wiki page. To enable AutoModerator in your subreddit, please see Initial Wiki Setup. To see some common conditions that can probably be copy-pasted and modified for most needs, please see Common Wiki Conditions.
+This page fully describes the capabilities of AutoModerator and syntax necessary to configure it through a wiki page. To enable AutoModerator in your subreddit, please see [[Initial Wiki Setup]]. To see common conditions that can be copy-pasted and modified for most needs, please see [[Common Wiki Conditions]].
 
 ## Random notes for now
 
-* Something like `{,100}` doesn't work for some reason, must be `{0,100}`
 * remember to update install instructions that they *must* use the version of pyre2 from github: https://github.com/axiak/pyre2 - the one in pypi is broken.
 
-## General (important) information
+## Important information
+
+### Essential general knowledge
+
+* **Removal conditions are checked first and override all other types**. For example, if you specify two rules for "remove images" and "approve everything", the end effect will be to remove images and approve everything else.
+* Removal conditions will never remove something that has already been approved by another moderator.
+* Approval conditions will never approve something posted by a shadowbanned user unless `is_shadowbanned: true` is specifically defined.
+* Approval conditions will never re-approve a reported item unless `reports: 1` (or any higher value) is specified.
+* AutoModerator is not case-sensitive. "TIL" will match both "TIL" and "til".
+
+### Syntax
 
 * Conditions are defined using YAML. Please see [the official spec](http://www.yaml.org/spec/1.2/spec.html#Preview) if you need more detail than is available here.
 * Multiple conditions must be separated by a line containing only three hyphens `---`.
 * Conditions do not necessarily need to be indented, but if you indent with 4 spaces, the appearance will be much nicer when viewing the wiki page.
-* AutoModerator is not case-sensitive. "TIL" will match both "TIL" and "til".
-* Anything after a `#` on a line (unless it's escaped or quoted) is considered a comment and will not be read.
+* Anything after a `#` on a line (unless it's escaped or quoted) is considered a comment and will not be read. This allows you to use headings in the wiki page as comments on each rule.
 * Most definitions for what to match should be in the form of a list, which is enclosed by `[` and `]` and comma-separated.
 * If your string contains any special characters (almost anything except a letter, number, space, `-`, `_`, or `.`), please enclose the string with quotes or double-quotes. If in doubt, it is safest to quote everything. **If using regex, you should almost always quote each item**.
 
 ## "Standard conditions"
 
-You can inherit from a list of standard conditions (maintained by Deimorz) that cover common types of checks such as "image hosting sites", "meme generator sites", etc. by specifying `standard:`. See the Standard Conditions page for a list of what is available.
+You can inherit from a list of standard conditions (maintained by Deimorz) that cover common types of checks such as "image hosting sites", "meme generator sites", etc. by specifying `standard:`. See the [[Standard Conditions]] page for the specifics of what is available.
+
+### Example
+
+Remove all submissions from the meme-generator sites (quickmeme, livememe, etc.):
+
+    standard: meme generator sites
+    action: remove
 
 ## Match subjects
 
@@ -41,9 +56,9 @@ You can inherit from a list of standard conditions (maintained by Deimorz) that 
 * `author_flair_css_class` - matches against the author's flair css class
 * `link_id` - matches against the id of the submission that a comment was posted in. This allows setting conditions that apply only to particular submissions. The `link_id` is the part of the url that comes after `/comments/` - if the permalink to the post is `http://www.reddit.com/r/pics/comments/92dd8/test_post_please_ignore/`, the link_id is `92dd8`
 
-You may specify any number of match subjects with their own patterns, but for the condition to match, **all** of the specified match subjects must match. That is, if you specify rules for both `domain:` and `user:`, the condition will only match if both of those are satisfied.
+You may specify any number of match subjects with their own patterns, but for the condition to match, **all** of the specified match subjects must satisfy their checks. That is, if you specify rules for both `domain:` and `user:`, the condition will only match if both of those are satisfied.
 
-To specify the values that the subject should be checked against, supply a string or list. For example, to specify several domains to check, you would do:
+To specify the values that the subject should be checked against, supply a string or list. For example, to specify several domains to check:
 
     domain: [domain1.com, domain2.net, domain3.org]
 
@@ -64,13 +79,13 @@ Modifiers specified in `modifiers` are applied to match patterns (either individ
 
 Allowed match modifiers:
 
-* `inverse` - Makes it so the match will be true if the pattern does **not** match.
-* `regex` - Interprets the match values as regular expressions instead of literal strings. For example, with `regex` modifier specified, "wut?" will match either "wut" or "wu". With `regex: false`, it would match only exactly "wut?". **If you are using regex, the match value(s) should almost certainly be quoted.**
+* `inverse` - makes it so the match will be true if the pattern does **not** match.
+* `regex` - interprets the match values as regular expressions instead of literal strings using the re2 library, [see here for details of supported syntax](http://code.google.com/p/re2/wiki/Syntax). For example, with `regex` modifier specified, `wut?` will match either "wut" or "wu". With `regex: false`, it would match only exactly "wut?". **If you are using regex, the match value(s) should almost certainly be quoted.**
 * Match types - You may only specify one of these at a time, they change how the pattern is matched against the text:
-    * `full-exact` - Only match if the *entire* string being checked matches the pattern exactly.
-    * `full-text` - Only match if the *text* of the entire string matches the pattern exactly (allows extra spacing/punctuation on either side). For example, using `full-text`, the pattern `"lol"` will match "lol!", "lol...", etc.
-    * `includes-word` - Match if the text includes any of the *full words* specified in the pattern. For example, a pattern of `base` will match against "all your base", but not "I like baseball".
-    * `includes` - Match if the text includes the pattern at all, not only full words.
+    * `full-exact` - only match if the *entire* string being checked matches the pattern exactly.
+    * `full-text` - only match if the *text* of the entire string matches the pattern exactly (allows extra spacing/punctuation on either side). For example, using `full-text`, the pattern `"lol"` will match "lol!", "lol...", etc.
+    * `includes-word` - match if the text includes any of the *full words* specified in the pattern. For example, a pattern of `base` will match against "all your base", but not "I like baseball".
+    * `includes` - match if the text includes the pattern at all, not only full words.
 
 If a match type is not specified, the match subjects default to:
 
@@ -87,6 +102,12 @@ If a match type is not specified, the match subjects default to:
 
 ### Examples
 
+Remove comments by any user with a username containing "troll":
+
+    user: "troll"
+    modifiers: includes
+    action: remove
+
 Approve YouTube submissions if the title does *not* include "please subscribe":
 
     domain: [youtube.com, youtu.be]
@@ -94,27 +115,21 @@ Approve YouTube submissions if the title does *not* include "please subscribe":
     modifiers:
         title: inverse
 
-Remove comments by any user with a username containing "troll":
-
-    user: "troll"
-    modifiers: includes
-    action: remove
-
 ## User conditions
 
 User conditions are conditions that must be met also be met by the poster (in addition to the match subject, if any) for the condition to be considered "matched". They are specified as a sub-dictionary, which must also include whether a particular condition is "less than" or "greater than" for most possibilities. Please see the examples below.
 
 Allowed user conditions:
 
-* `account_age` - The age of the user's account in days
-* `link_karma` - The user's link karma
-* `comment_karma` - The user's comment karma
-* `combined_karma` - The user's combined karma (link karma + comment karma)
-* `is_gold` - Whether the user has reddit gold
-* `is_shadowbanned` - Whether the user is shadowbanned
-* `rank` - One of `user`, `contributor` (approved submitter) or `moderator`
+* `account_age` - the age of the user's account in days
+* `link_karma` - the user's link karma
+* `comment_karma` - the user's comment karma
+* `combined_karma` - the user's combined karma (link karma + comment karma)
+* `is_gold` - whether the user has reddit gold
+* `is_shadowbanned` - whether the user is shadowbanned.
+* `rank` - one of `user`, `contributor` (approved submitter) or `moderator`
 
-In addition, when specifying multiple user conditions, you may specify `must_satisfy` with a value of either `any` or `all` (defaults to `all` if not specified). If `all`, the user must satisfy *all* of the user conditions for it to be a match. If `any`, the user must satisfy only *one* of the user conditions for it to be a match.
+In addition, when specifying multiple user conditions, you may optionally define `must_satisfy` with a value of either `any` or `all` (defaults to `all` if not specified). If `all`, the user must satisfy *all* of the user conditions for it to be a match. If `any`, the user must satisfy only *one* of the user conditions for it to be a match.
 
 For non-boolean conditions (everything that doesn't start with `is_`), you must specify the value as a quoted string starting with either `<` or `>`, depending if you want to match users above or below that threshold.
 
