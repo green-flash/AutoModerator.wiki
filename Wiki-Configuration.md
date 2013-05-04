@@ -237,3 +237,7 @@ To remove anything that gets at least 5 reports:
 
     reports: 5
     action: remove
+
+### `is_reply`
+
+Whether the comment is a top-level comment or not. If `false`, will match only top-level comments. If `true`, will match everything *except* top-level comments.
