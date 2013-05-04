@@ -151,7 +151,7 @@ To approve any submission made by a user that's both over a year old and has ove
 
 ## Comments, messages and modmail
 
-AutoModerator can leave a distinguished comment, send a modmail, or a private message to the poster when a condition is matched (or any combination of those). This is done by specifying values for any of `comment`, `modmail`, and/or `message`. This should be a string, or if the text spans multiple lines the value should just be `|` followed by the multi-line comment (indenting further makes it easier to read).
+AutoModerator can leave a distinguished comment, send a modmail, or a private message to the poster when a condition is matched (or any combination of those). This is done by specifying values for any of `comment`, `modmail`, and/or `message`. This can be a simple string if it's only one line, or if the text spans multiple lines the value should just be `|` followed by the multi-line comment, which must be indented by at least one space.
 
 For example, to remove and post a comment on every submission from tinypic asking the user to rehost it on imgur:
 
@@ -164,17 +164,17 @@ For example, to remove and post a comment on every submission from tinypic askin
 
 ### Variables
 
-There are a number of variables that can be included in comments/modmail/messages that will be replaced when it is sent. The valid options are:
+There are a number of variables that can be used in comments/modmail/messages and will be replaced when it is sent. The valid options are:
 
-* `{{body}}` - The text of a comment or self-post that was matched.
-* `{{domain}}` - The domain of a submission that was matched.
-* `{{permalink}}` - Permalink to the comment or submission that was matched. **Note:** if you do not manually include `{{permalink}}` anywhere in a modmail or message, it will automatically be put at the top of the message.
-* `{{subreddit}}` - The name of the subreddit.
-* `{{title}}` - The title of a submission that was matched.
-* `{{url}}` - The url of a submission that was matched.
-* `{{user}}` - The poster's username.
+* `{{body}}` - the full text of a comment or self-post that was matched.
+* `{{domain}}` - the domain of a submission that was matched.
+* `{{permalink}}` - permalink to the comment or submission that was matched. **Note:** if you do not manually include `{{permalink}}` anywhere in a modmail or message, it will automatically be put at the top of the message.
+* `{{subreddit}}` - the name of the subreddit.
+* `{{title}}` - the title of a submission that was matched.
+* `{{url}}` - the url of a submission that was matched.
+* `{{user}}` - the poster's username.
 
-There is one other special type of variable, of the form `{{match-##}}` where `##` is a number. For regex matches, this will be replaced by the captured match group. In general, using `{{match-1}}` will be replaced with the word or phrase that matched.
+There is one other special type of variable, of the form `{{match-##}}` where `##` is a number. For regex matches, this will be replaced by the captured match group. If you don't know what that means, just know that in general, using `{{match-1}}` will be replaced with the word or phrase that matched.
 
 ### Example
 
