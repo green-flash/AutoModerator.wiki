@@ -2,8 +2,6 @@
 
 *This page is meant for future instructions for configuring AutoModerator, but it's also currently a planning document for things I still need to implement. Some of the stuff on here may work, some may not. It's definitely best to check with Deimorz first.*
 
-Note - remember to update install instructions that they *must* use the version of pyre2 from github: https://github.com/axiak/pyre2 - the one in pypi is broken.
-
 ## Wiki Configuration
 
 This page fully describes the capabilities of AutoModerator and syntax necessary to configure it through a wiki page. To enable AutoModerator in your subreddit, please see Initial Wiki Setup. To see some common conditions that can probably be copy-pasted and modified for most needs, please see Common Wiki Conditions.
@@ -11,22 +9,25 @@ This page fully describes the capabilities of AutoModerator and syntax necessary
 ## Random notes for now
 
 * Something like `{,100}` doesn't work for some reason, must be `{0,100}`
+* remember to update install instructions that they *must* use the version of pyre2 from github: https://github.com/axiak/pyre2 - the one in pypi is broken.
 
 ## General (important) information
 
-* Conditions are defined using YAML. Please see [the official spec](http://www.yaml.org/spec/1.2/spec.html#Preview) for full syntax information.
+* Conditions are defined using YAML. Please see [the official spec](http://www.yaml.org/spec/1.2/spec.html#Preview) if you need more detail than is available here.
 * Multiple conditions must be separated by a line containing only three hyphens `---`.
 * Conditions do not necessarily need to be indented, but if you indent with 4 spaces, the appearance will be much nicer when viewing the wiki page.
 * AutoModerator is not case-sensitive. "TIL" will match both "TIL" and "til".
-* Anything after # on a line is considered a comment and will not be read.
+* Anything after a `#` on a line (unless it's escaped or quoted) is considered a comment and will not be read.
 * Most definitions for what to match should be in the form of a list, which is enclosed by `[` and `]` and comma-separated.
-* If you need to use any special characters (almost anything except a letter, number, space, `-`, `_`, or `.`) in a list item, please enclose it with quotes or double-quotes (if using regex, you should almost always quote each item).
+* If your string contains any special characters (almost anything except a letter, number, space, `-`, `_`, or `.`), please enclose the string with quotes or double-quotes. If in doubt, it is safest to quote everything. **If using regex, you should almost always quote each item**.
+
+## "Standard conditions"
+
+You can inherit from a list of standard conditions (maintained by Deimorz) that cover common types of checks such as "image hosting sites", "meme generator sites", etc. by specifying `standard:`. See the Standard Conditions page for a list of what is available.
 
 ## Match subjects
 
-A maximum of **one** match subject may be supplied in each condition. The value of it will be checked against the specified subject to determine whether an item matches.
-
-Allowed subjects:
+### Allowed match subjects:
 
 * `title` - matches against a submission's title
 * `domain` - matches against a submission's domain
@@ -38,6 +39,9 @@ Allowed subjects:
 * `media_description` - matches against the description of the embedded media (YouTube video description, etc.)
 * `author_flair_text` - matches against the author's flair text
 * `author_flair_css_class` - matches against the author's flair css class
+* `link_id` - matches against the id of the submission that a comment was posted in. This allows setting conditions that apply only to particular submissions. The `link_id` is the part of the url that comes after `/comments/` - if the permalink to the post is `http://www.reddit.com/r/pics/comments/92dd8/test_post_please_ignore/`, the link_id is `92dd8`
+
+You may specify any number of match subjects with their own patterns, but for the condition to match, **all** of the specified match subjects must match. That is, if you specify rules for both `domain:` and `user:`, the condition will only match if both of those are satisfied.
 
 To specify the values that the subject should be checked against, supply a string or list. For example, to specify several domains to check, you would do:
 
@@ -47,18 +51,58 @@ Or to look for phrases in a title:
 
     title: [cake day, upvote, doing it right]
 
+You can specify multiple subjects to check the same pattern against by joining them with `+` (much like a multireddit). For example, to remove any submissions where any of the title, body, or user contain the word "lottery", you can do:
+
+    title+body+user: "lottery"
+    action: remove
+
+See below for more info about how exactly the match is performed for the different subjects.
+
 ## Match modifiers
 
-These are modifiers that can be applied to each match target individually that change how the matching is performed. They are specified as list items in a sub-dictionary. Please see the examples below.
+Modifiers specified in `modifiers` are applied to match patterns (either individually or to all), and change how the matching is performed. To specify match modifiers for all subjects, this should be a list or string. To specify individually, use a sub-dictionary with the keys the same as the match targets you want to apply the modifiers to (this isn't as complex as it sounds, see the examples below).
 
 Allowed match modifiers:
 
 * `inverse` - Makes it so the match will be true if the pattern does **not** match.
 * `regex` - Interprets the match values as regular expressions instead of literal strings. For example, with `regex` modifier specified, "wut?" will match either "wut" or "wu". With `regex: false`, it would match only exactly "wut?". **If you are using regex, the match value(s) should almost certainly be quoted.**
+* Match types - You may only specify one of these at a time, they change how the pattern is matched against the text:
+    * `full-exact` - Only match if the *entire* string being checked matches the pattern exactly.
+    * `full-text` - Only match if the *text* of the entire string matches the pattern exactly (allows extra spacing/punctuation on either side). For example, using `full-text`, the pattern `"lol"` will match "lol!", "lol...", etc.
+    * `includes-word` - Match if the text includes any of the *full words* specified in the pattern. For example, a pattern of `base` will match against "all your base", but not "I like baseball".
+    * `includes` - Match if the text includes the pattern at all, not only full words.
+
+If a match type is not specified, the match subjects default to:
+
+* `author_flair_css_class` - `full-exact`
+* `author_flair_text` - `full-exact`
+* `domain` - `full-exact`
+* `link_id` - `full-exact`
+* `media_user` - `full-exact`
+* `url` - `includes`
+* `user` - `full-exact`
+* All others - `includes-word`.
+
+**Note that if you join multiple subjects together using `+`, the match type will *always* default to `includes-word`.**
+
+### Examples
+
+Approve YouTube submissions if the title does *not* include "please subscribe":
+
+    domain: [youtube.com, youtu.be]
+    title: "please subscribe"
+    modifiers:
+        title: inverse
+
+Remove comments by any user with a username containing "troll":
+
+    user: "troll"
+    modifiers: includes
+    action: remove
 
 ## User conditions
 
-User conditions are conditions that must be met by the poster (in addition to the match subject, if any) for the condition to be considered "matched". They are specified as a sub-dictionary, which must also include whether a particular condition is "less than" or "greater than" for most possibilities. Please see the examples below.
+User conditions are conditions that must be met also be met by the poster (in addition to the match subject, if any) for the condition to be considered "matched". They are specified as a sub-dictionary, which must also include whether a particular condition is "less than" or "greater than" for most possibilities. Please see the examples below.
 
 Allowed user conditions:
 
@@ -68,9 +112,9 @@ Allowed user conditions:
 * `combined_karma` - The user's combined karma (link karma + comment karma)
 * `is_gold` - Whether the user has reddit gold
 * `is_shadowbanned` - Whether the user is shadowbanned
-* `rank` - One of `normal`, `contributor` (approved submitter) or `moderator`
+* `rank` - One of `user`, `contributor` (approved submitter) or `moderator`
 
-In addition, when specifying multiple user conditions, you may specify `must_satisfy` with a value of either `any` or `all` (defaults to `all`). If `all`, the user must satisfy *all* of the user conditions for it to be a match. If `any`, the user must satisfy only *one* of the user conditions for it to be a match.
+In addition, when specifying multiple user conditions, you may specify `must_satisfy` with a value of either `any` or `all` (defaults to `all` if not specified). If `all`, the user must satisfy *all* of the user conditions for it to be a match. If `any`, the user must satisfy only *one* of the user conditions for it to be a match.
 
 For non-boolean conditions (everything that doesn't start with `is_`), you must specify the value as a quoted string starting with either `<` or `>`, depending if you want to match users above or below that threshold.
 
@@ -80,9 +124,9 @@ To spam any YouTube submission from a user that is either less than a week old o
 
     domain: [youtube.com, youtu.be]
     user_conditions:
+        must_satisfy: any
         comment_karma: "< 10"
         account_age: "< 7"
-        must_satisfy: any
     action: spam
 
 To approve any submission made by a user that's both over a year old and has over 1000 combined karma:
@@ -93,7 +137,64 @@ To approve any submission made by a user that's both over a year old and has ove
         combined_karma: "> 1000"
     action: approve
 
+## Comments, messages and modmail
+
+AutoModerator can leave a distinguished comment, send a modmail, or a private message to the poster when a condition is matched (or any combination of those). This is done by specifying values for any of `comment`, `modmail`, and/or `message`. This should be a string, or if the text spans multiple lines the value should just be `|` followed by the multi-line comment (indenting further makes it easier to read).
+
+For example, to remove and post a comment on every submission from tinypic asking the user to rehost it on imgur:
+
+    domain: tinypic.com
+    comment: |
+        Your submission has been removed because tinypic is not considered a reliable image-host.
+
+        Please re-upload the image to [imgur](http://imgur.com) and resubmit.
+    action: remove
+
+### Variables
+
+There are a number of variables that can be included in comments/modmail/messages that will be replaced when it is sent. The valid options are:
+
+* `{{body}}` - The text of a comment or self-post that was matched.
+* `{{domain}}` - The domain of a submission that was matched.
+* `{{permalink}}` - Permalink to the comment or submission that was matched. **Note:** if you do not manually include `{{permalink}}` anywhere in a modmail or message, it will automatically be put at the top of the message.
+* `{{subreddit}}` - The name of the subreddit.
+* `{{title}}` - The title of a submission that was matched.
+* `{{url}}` - The url of a submission that was matched.
+* `{{user}}` - The poster's username.
+
+There is one other special type of variable, of the form `{{match-##}}` where `##` is a number. For regex matches, this will be replaced by the captured match group. In general, using `{{match-1}}` will be replaced with the word or phrase that matched.
+
+### Example
+
+To receive a modmail telling you which word out of multiple possibilities a user posted:
+
+    type: comment
+    body: [red, blue, green]
+    modmail: "The above comment by /u/{{user}} contains the word {{match-1}}"
+
+## Setting flair
+
+To set flair on a submission/comment that was matched or its author, specify any of `link_flair_text`, `link_flair_class`, `user_flair_text`, `user_flair_class`. The same variables listed above may be used in flair.
+
+### Example:
+
+To give a submission the link flair "[Video]" with css class "video" if it is from YouTube:
+
+    domain: [youtube.com, youtu.be]
+    link_flair_text: "[Video]"
+    link_flair_class: "video"
+
+To give every submission link flair text with the submitter's name:
+
+    link_flair_text: "{{user}}"
+
 ## Other variables and allowed values
+
+### `action`
+
+What action to take on any item that matches.
+
+Allowed values: `approve`, `remove`, `spam`, `report`
 
 ### `type`
 
@@ -121,21 +222,3 @@ To remove anything that gets at least 5 reports:
 
     reports: 5
     action: remove
-
-### `action`
-
-What action to take on any matched item.
-
-Allowed values: `approve`, `remove`, `spam`, `report`
-
-### `link_flair_text`, `link_flair_class`, `user_flair_text`, `user_flair_class`
-
-If the condition is matched, flair to set on the submission and/or the user that posted the submission/comment.
-
-#### Example
-
-Give user flair with "karmawhore" text and "kw" class to anyone that posts a submission with "my girlfriend" in the title:
-
-    title: my girlfriend
-    user_flair_text: karmawhore
-    user_flair_class: kw
