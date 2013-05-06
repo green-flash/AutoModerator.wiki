@@ -2,6 +2,8 @@
 
 This page fully describes the capabilities of AutoModerator and syntax necessary to configure it through a wiki page. To enable AutoModerator in your subreddit, please see [[Initial Wiki Setup]]. For common conditions that can be copy-pasted and modified for most needs, please see [[Common Wiki Conditions]].
 
+**If you make any edits to your wiki page, you must send AutoModerator a message with the subreddit's name as the subject, and the word "update" as the body, so that it knows to read the page and update its rules.** After sending the message, you will receive a response indicating whether the update was successful or if there was an error. If you hit an error, you must send the message again after resolving it to trigger another update.
+
 ## Important information
 
 ### Essential general knowledge
