@@ -30,4 +30,4 @@ On that page, select "only mods may edit and view", and then click "save setting
 
 ## Add conditions to the page
 
-That's it for initial setup, now you need to enter conditions to tell AutoModerator what you want it to do. See the [[Common Wiki Conditions]] page for instructions on that and many examples of commonly-used conditions for you to copy-paste and modify. Or for full documentation of the condition capabilities and syntax (recommended for advanced users only), see [[Wiki Configuration]].
+That's it for initial setup, now you need to enter conditions to tell AutoModerator what you want it to do. See the [[Common Wiki Conditions]] page for basic instructions and many examples of commonly-used conditions for you to copy-paste and modify. Or for full documentation of the condition capabilities and syntax (recommended for advanced users only), see [[Wiki Configuration]].
