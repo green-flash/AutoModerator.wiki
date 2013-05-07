@@ -23,6 +23,7 @@ This page fully describes the capabilities of AutoModerator and syntax necessary
 * Anything after a `#` on a line (unless it's escaped or quoted) is considered a comment and will not be read. This allows you to use headings in the wiki page as comments on each rule.
 * Most definitions for what to match should be in the form of a list, which is enclosed by `[` and `]` and comma-separated.
 * If your string contains any special characters (almost anything except a letter, number, space, `-`, `_`, or `.`), please enclose the string with quotes or double-quotes. If in doubt, it is safest to quote everything. **If using regex, you should almost always quote each item**.
+* If you need to escape anything (for regex checks or markdown in comments/modmail/messages), you need to use two backslashes instead of just one. For example, to escape an `*` you would do `\\*`.
 
 ## "Standard conditions"
 
