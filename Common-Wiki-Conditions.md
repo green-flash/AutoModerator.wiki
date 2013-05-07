@@ -2,6 +2,8 @@
 
 This page contains examples of common AutoModerator conditions that can be copy-pasted into your wiki page and modified to suit your subreddit's needs. Make sure to also check out the [[Standard Conditions]] page for useful checks that can be easily included in your setup.
 
+For full details of AutoModerator's capabilities and configuration syntax, see the [[Wiki Configuration]] page.
+
 ## Very important stuff - READ FIRST!
 
 * **If you change the wiki page, you must send a message to AutoModerator to tell it to update**, or the changes will not be applied. The message should have your subreddit's name as the subject, and the body should just be the word "update". It is best to leave a link to send this message at the top of the wiki page (see the "Basic Example" below).
