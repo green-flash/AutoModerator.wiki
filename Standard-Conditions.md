@@ -1,6 +1,8 @@
 # Standard conditions
 
-This page lists all the available "standard conditions" that can be used as part of a condition by defining `standard`. To suggest new standard conditions or updates to existing ones, please [message Deimorz on reddit](http://www.reddit.com/message/compose?to=Deimorz&subject=AutoModerator+standard+conditions)
+This page lists all the available "standard conditions" that can be used as part of a condition by defining `standard`. Note that you may still define any other parts of the condition you like (such as `action`, `comment`, etc.), the `standard:` line is basically just replaced with whatever is shown below for that standard condition.
+
+To suggest new standard conditions or updates to existing ones, please [message Deimorz on reddit](http://www.reddit.com/message/compose?to=Deimorz&subject=AutoModerator+standard+conditions).
 
 ## standard: image hosting sites
 
@@ -32,13 +34,6 @@ Submissions from common video sites.
 Submissions from common meme and meme-generator sites.
 
     domain: [9gag.com, cheezburger.com, chzbgr.com, diylol.com, generatememes.com, ismeme.com, livememe.com, makeameme.org, memecaptain.com, memecreator.org, memecrunch.com, memegenerator.net, mememaker.net, qkme.me, quickmeme.com, ratemymeme.com, troll.me, weknowmemes.com]
-
-## standard: common slurs
-
-Matches if common slurs are used in a submission title or body, or a comment.
-
-    title+body: "(nigger|k[iy]ke|spick?|wetback|gook|chink|fagg?([eio]t)?(ry)?)s?"
-    modifiers: regex
 
 ## standard: facebook links
 
