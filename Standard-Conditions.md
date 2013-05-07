@@ -4,63 +4,69 @@ This page lists all the available "standard conditions" that can be used as part
 
 To suggest new standard conditions or updates to existing ones, please [message Deimorz on reddit](http://www.reddit.com/message/compose?to=Deimorz&subject=AutoModerator+standard+conditions).
 
-## standard: image hosting sites
+## `standard: image hosting sites`
 
 Submissions from common image-host sites.
 
     domain: [500px.com, abload.de, deviantart.com, deviantart.net, fav.me, fbcdn.net, flickr.com, forgifs.com, gifsoup.com, imageshack.us, imgclean.com, imgur.com, instagr.am, instagram.com, media.tumblr.com, min.us, minus.com, myimghost.com, photobucket.com, picsarus.com, puu.sh, staticflickr.com, tinypic.com, twitpic.com]
 
-## standard: direct image links
+## `standard: direct image links`
 
 Submissions pointing directly to an image file.
 
     url: "\\.(jpe?g|png|gif)$"
     modifiers: regex
 
-## standard: streaming sites
+## `standard: streaming sites`
 
 Submissions from common streaming domains.
 
     domain: [twitch.tv, livestream.com, justin.tv, own3d.tv, ustream.tv]
 
-## standard: video hosting sites
+## `standard: video hosting sites`
 
 Submissions from common video sites.
 
     domain: [youtube.com, youtu.be, vimeo.com, dailymotion.com, liveleak.com]
 
-## standard: meme generator sites
+## `standard: meme generator sites`
 
 Submissions from common meme and meme-generator sites.
 
     domain: [9gag.com, cheezburger.com, chzbgr.com, diylol.com, generatememes.com, ismeme.com, livememe.com, makeameme.org, memecaptain.com, memecreator.org, memecrunch.com, memegenerator.net, mememaker.net, qkme.me, quickmeme.com, ratemymeme.com, troll.me, weknowmemes.com]
 
-## standard: facebook links
+## `standard: facebook links`
 
 Matches if a submission links to facebook, or a comment contains a facebook link (should generally be removed due to potential for revealing personal information).
 
     url+body: ["facebook\\.com", "fbcdn\\.net", "fb\\.me", "fbcdn-sphotos-.*?\\.akamaihd\\.net"]
     modifiers: regex
 
-## standard: crowdfunding sites
+## `standard: crowdfunding sites`
 
 Submissions from common crowdfunding sites.
 
     domain: [kickstarter.com, kck.st, indiegogo.com, igg.me]
 
-## standard: subredditdrama warning bots
+## `standard: subredditdrama warning bots`
 
 Comments posted by the bots that post to alert that a particular submission or comment was posted to /r/SubredditDrama.
 
 *Definition kept secret to prevent being worked around*
 
-## standard: gawker network sites
+## `standard: gawker network sites`
 
 Submissions from sites in the Gawker network.
 
     domain: [gawker.com, jalopnik.com, kotaku.com, kotaku.com.au, gizmodo.com, lifehacker.com, deadspin.com, io9.com, jezebel.com, gaw.kr, gawkerassets.com]
 
-## standard: gaming referral sites
+## `standard: gawker links`
+
+Matches both submissions and comments linking to Gawker network sites.
+
+    url+body: [gawker.com, jalopnik.com, kotaku.com, kotaku.com.au, gizmodo.com, lifehacker.com, deadspin.com, io9.com, jezebel.com, gaw.kr, gawkerassets.com]
+
+## `standard: gaming referral sites`
 
 Submissions or comments including a link to common gaming-related referral sites (often spammed).
 
