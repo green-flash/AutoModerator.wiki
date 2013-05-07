@@ -114,7 +114,7 @@ Approve YouTube submissions if the title does *not* include "please subscribe":
 
 ## User conditions
 
-User conditions are conditions that must be met also be met by the poster (in addition to the match subject, if any) for the condition to be considered "matched". They are specified as a sub-dictionary, which must also include whether a particular condition is "less than" or "greater than" for most possibilities. Please see the examples below.
+User conditions are conditions that must also be met by the poster (in addition to the match subject, if any) for the condition to be considered "matched". They are specified as a sub-dictionary, which must also include whether a particular condition is "less than" or "greater than" for most possibilities. Please see the examples below.
 
 Allowed user conditions:
 
