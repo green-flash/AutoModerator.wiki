@@ -1,0 +1,63 @@
+# Common Wiki Conditions
+
+This page contains examples of common AutoModerator conditions that can be copy-pasted into your wiki page and modified to suit your subreddit's needs. Make sure to also check out the [[Standard Conditions]] page for 
+
+## Very important stuff - READ FIRST!
+
+* **If you change the wiki page, you must send a message to AutoModerator to tell it to update**, or the changes will not be applied. The message should have your subreddit's name as the subject, and the body should just be the word "update". It is best to leave a link to send this message at the top of the wiki page (see the "Basic Example" below).
+* **Conditions that remove things are checked first and override all other types**. So if you have a condition for "approve all submissions from YouTube" and one for "remove anything with 'please subscribe' in the title", a submission from YouTube with "please subscribe" in the title would be removed, not approved.
+* **Conditions must be separated by a single line made up of only 3 hyphens** (`---`). See "Basic Example" below for what a page with multiple conditions should look like.
+
+## Basic Example
+
+This is a basic example of a full wiki page with an extremely common setup for smaller subreddits. The structure of your wiki page should be similar to this, even if you are using different conditions. Lines starting with `#` are comments, and do not have any effect on AutoModerator's behavior.
+
+        ###### If you edit this page, you must [click this link, then click "send"](http://www.reddit.com/message/compose/?to=AutoModerator&subject=<yoursubreddit>&message=update) to have AutoModerator re-load the rules from here
+    ---
+        # Approve all submissions that get caught in the spam-filter
+        type: submission
+        action: approve
+    ---
+        # Send an alert to modmail if anything gets 2+ reports
+        reports: 2
+        modmail: The above item has received 2 reports, please investigate.
+    ---
+        # Automatically remove anything that gets 5+ reports and send modmail
+        reports: 5
+        action: remove
+        modmail: The above item was automatically removed due to receiving 5+ reports. Please verify that this action was correct.
+
+## Common Conditions
+
+### Domain bans (blacklist)
+
+Automatically spams any of the specified domains.
+
+        # Domain blacklist
+        domain: [banneddomain.com, anotherbannedsite.net, alsobanned.org]
+        action: spam
+
+### Domain auto-approvals (whitelist)
+
+Automatically approves any submissions from the specified domains that end up initially spam-filtered.
+
+        # Domain whitelist
+        domain: [gooddomain.com, alwaysapprove.net, dontspamfilterthisdomain.org]
+        action: approve
+
+### User "shadowbans"
+
+Automatically remove anything posted by the specified users (commonly referred to as a "shadowban", "ghost ban", "hell ban", etc.)
+
+        # User shadowbans
+        user: [shadowbanneduser, anotherbannedusername, removeeverythingfromthisguy]
+        action: remove
+
+### Comment auto-reports
+
+Automatically report comments if they contain particular words or phrases.
+
+        # Comment auto-reports
+        type: comment
+        body: [jabberwock, jubjub bird, frumious bandersnatch]
+        action: report
