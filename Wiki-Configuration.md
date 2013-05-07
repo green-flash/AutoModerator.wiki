@@ -12,7 +12,7 @@ This page fully describes the capabilities of AutoModerator and syntax necessary
 * Removal conditions will never remove something that has already been approved by another moderator.
 * Approval conditions will never approve something posted by a shadowbanned user unless `is_shadowbanned: true` is specifically defined.
 * Approval conditions will never re-approve a reported item unless `reports: 1` (or any higher value) is specified.
-* Approval conditions only apply to spam-filtered items (and reports, if `reports:` was specified). Submissions that get through to /new on their own will not be approved.
+* Approval conditions only apply to spam-filtered items (or only reports, if `reports:` was specified). Submissions that get through to /new on their own will not be approved.
 * AutoModerator is not case-sensitive. "TIL" will match both "TIL" and "til".
 
 ### Syntax
