@@ -60,7 +60,7 @@ Submissions from sites in the Gawker network.
 
     domain: [gawker.com, jalopnik.com, kotaku.com, kotaku.com.au, gizmodo.com, lifehacker.com, deadspin.com, io9.com, jezebel.com, gaw.kr, gawkerassets.com]
 
-## `standard: gawker links`
+## `standard: gawker network links`
 
 Matches both submissions and comments linking to Gawker network sites.
 
