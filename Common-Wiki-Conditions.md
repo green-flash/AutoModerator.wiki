@@ -1,6 +1,6 @@
 # Common Wiki Conditions
 
-This page contains examples of common AutoModerator conditions that can be copy-pasted into your wiki page and modified to suit your subreddit's needs. Make sure to also check out the [[Standard Conditions]] page for 
+This page contains examples of common AutoModerator conditions that can be copy-pasted into your wiki page and modified to suit your subreddit's needs. Make sure to also check out the [[Standard Conditions]] page for useful checks that can be easily included in your setup.
 
 ## Very important stuff - READ FIRST!
 
@@ -12,7 +12,7 @@ This page contains examples of common AutoModerator conditions that can be copy-
 
 This is a basic example of a full wiki page with an extremely common setup for smaller subreddits. The structure of your wiki page should be similar to this, even if you are using different conditions. Lines starting with `#` are comments, and do not have any effect on AutoModerator's behavior.
 
-        ###### If you edit this page, you must [click this link, then click "send"](http://www.reddit.com/message/compose/?to=AutoModerator&subject=<yoursubreddit>&message=update) to have AutoModerator re-load the rules from here
+    ###### If you edit this page, you must [click this link, then click "send"](http://www.reddit.com/message/compose/?to=AutoModerator&subject=<yoursubreddit>&message=update) to have AutoModerator re-load the rules from here
     ---
         # Approve all submissions that get caught in the spam-filter
         type: submission
