@@ -6,7 +6,7 @@ This page describes how to activate AutoModerator in your subreddit and set up t
 
 The first step is to invite AutoModerator to moderate your subreddit, from the "edit moderators" link in your sidebar. It is not necessary to give it full permissions (and recommended that you don't), but **ensure that AutoModerator has at least the "posts" and "wiki" permissions**, though "flair" is also necessary if you want it to be able to set flair, and "access" if you plan to have any conditions that check whether the user is an approved submitter.
 
-*Include image here*
+![Invite AutoModerator](http://i.imgur.com/9VGSdD5.png)
 
 AutoModerator will automatically accept shortly after the invite is sent.
 
@@ -18,15 +18,17 @@ Manually visit the address `http://www.reddit.com/r/<yoursubreddit>/wiki/create/
 
 Once again, edit the `<yoursubreddit>` to your subreddit's name, and click "save page" to create the page.
 
-*Insert image here*
+![Create wiki page](http://i.imgur.com/ljUSQwY.png)
 
 ## Set the page to mod-only
 
 From the newly-created page, click on "settings" in the wiki page menu to go to the settings page (`http://www.reddit.com/r/<yoursubreddit>/wiki/settings/automoderator`).
 
-*Insert image here*
+![Go to settings](http://i.imgur.com/hAc8J5x.png)
 
 On that page, select "only mods may edit and view", and then click "save settings".
+
+![Restrict access to moderators](http://i.imgur.com/GcYuR8P.png)
 
 ## Add conditions to the page
 
