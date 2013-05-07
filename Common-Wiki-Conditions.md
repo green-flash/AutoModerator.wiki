@@ -42,7 +42,7 @@ Automatically spams any of the specified domains.
 Automatically approves any submissions from the specified domains that end up initially spam-filtered.
 
         # Domain whitelist
-        domain: [gooddomain.com, alwaysapprove.net, dontspamfilterthisdomain.org]
+        domain: [gooddomain.com, alwaysapprove.net, dont-spam-filter-this-domain.org]
         action: approve
 
 ### User "shadowbans"
@@ -50,7 +50,7 @@ Automatically approves any submissions from the specified domains that end up in
 Automatically remove anything posted by the specified users (commonly referred to as a "shadowban", "ghost ban", "hell ban", etc.)
 
         # User shadowbans
-        user: [shadowbanneduser, anotherbannedusername, removeeverythingfromthisguy]
+        user: [shadowbanneduser, anotherbannedusername, remove_everything_from_this_guy]
         action: remove
 
 ### Comment auto-reports
