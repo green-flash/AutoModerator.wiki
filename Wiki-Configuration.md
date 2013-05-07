@@ -109,6 +109,7 @@ Approve YouTube submissions if the title does *not* include "please subscribe":
     title: "please subscribe"
     modifiers:
         title: inverse
+    action: approve
 
 ## User conditions
 
