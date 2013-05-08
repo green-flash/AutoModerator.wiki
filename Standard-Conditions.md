@@ -42,6 +42,14 @@ Matches if a submission links to facebook, or a comment contains a facebook link
     url+body: ["facebook\\.com", "fbcdn\\.net", "fb\\.me", "fbcdn-sphotos-.*?\\.akamaihd\\.net"]
     modifiers: regex
 
+## `standard: amazon affiliate links`
+
+Matches submissions or comments linking to amazon with an affiliate link
+
+    url+body: "amazon\\.com.+?tag=[^&]+-20"
+    modifiers:
+        url+body: regex
+
 ## `standard: crowdfunding sites`
 
 Submissions from common crowdfunding sites.
