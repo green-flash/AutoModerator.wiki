@@ -12,17 +12,17 @@ AutoModerator will automatically accept shortly after the invite is sent.
 
 ## Create the wiki page
 
-Manually visit the address `http://www.reddit.com/r/<yoursubreddit>/wiki/create/automoderator` (replacing `<yoursubreddit>` with your subreddit name). You will be taken to the wiki editing page with the message "page automoderator does not exist in this subreddit". Copy and paste the following line into the main text box:
+Manually visit the address `http://www.reddit.com/r/yoursubreddit/wiki/create/automoderator` (replacing `yoursubreddit` with your subreddit name). You will be taken to the wiki editing page with the message "page automoderator does not exist in this subreddit". Copy and paste the following line into the main text box:
 
-    ###### If you edit this page, you must [click this link, then click "send"](http://www.reddit.com/message/compose/?to=AutoModerator&subject=<yoursubreddit>&message=update) to have AutoModerator re-load the rules from here
+    ###### If you edit this page, you must [click this link, then click "send"](http://www.reddit.com/message/compose/?to=AutoModerator&subject=yoursubreddit&message=update) to have AutoModerator re-load the rules from here
 
-Once again, edit the `<yoursubreddit>` to your subreddit's name, and click "save page" to create the page.
+Once again, edit the `yoursubreddit` to your subreddit's name, and click "save page" to create the page.
 
 ![Create wiki page](http://i.imgur.com/ljUSQwY.png)
 
 ## Set the page to mod-only
 
-From the newly-created page, click on "settings" in the wiki page menu to go to the settings page (`http://www.reddit.com/r/<yoursubreddit>/wiki/settings/automoderator`).
+From the newly-created page, click on "settings" in the wiki page menu to go to the settings page (`http://www.reddit.com/r/yoursubreddit/wiki/settings/automoderator`).
 
 ![Go to settings](http://i.imgur.com/hAc8J5x.png)
 
