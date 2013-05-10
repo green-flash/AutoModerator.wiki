@@ -14,7 +14,7 @@ For full details of AutoModerator's capabilities and configuration syntax, see t
 
 This is a basic example of a full wiki page with an extremely common setup for smaller subreddits. The structure of your wiki page should be similar to this, even if you are using different conditions. Lines starting with `#` are comments, and do not have any effect on AutoModerator's behavior.
 
-    ###### If you edit this page, you must [click this link, then click "send"](http://www.reddit.com/message/compose/?to=AutoModerator&subject=<yoursubreddit>&message=update) to have AutoModerator re-load the rules from here
+    ###### If you edit this page, you must [click this link, then click "send"](http://www.reddit.com/message/compose/?to=AutoModerator&subject=yoursubreddit&message=update) to have AutoModerator re-load the rules from here
     ---
         # Approve all submissions that get caught in the spam-filter
         type: submission
@@ -47,9 +47,17 @@ Automatically approves any submissions from the specified domains that end up in
         domain: [gooddomain.com, alwaysapprove.net, dont-spam-filter-this-domain.org]
         action: approve
 
+### Auto-approve self-posts
+
+Automatically approves all self-posts that end up spam-filtered (make sure to replace `yoursubreddit` with your subreddit's name).
+
+        # Auto-approve self-posts
+        domain: "self.yoursubreddit"
+        action: approve
+
 ### User "shadowbans"
 
-Automatically remove anything posted by the specified users (commonly referred to as a "shadowban", "ghost ban", "hell ban", etc.)
+Automatically remove everything posted by the specified users (commonly referred to as a "shadowban", "ghost ban", "hell ban", etc.)
 
         # User shadowbans
         user: [shadowbanneduser, anotherbannedusername, remove_everything_from_this_guy]
