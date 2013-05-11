@@ -126,7 +126,7 @@ Allowed user conditions:
 * `is_shadowbanned` - whether the user is shadowbanned.
 * `rank` - one of `user`, `contributor` (approved submitter) or `moderator`
 
-In addition, when specifying multiple user conditions, you may optionally define `must_satisfy` with a value of either `any` or `all` (defaults to `all` if not specified). If `all`, the user must satisfy *all* of the user conditions for it to be a match. If `any`, the user must satisfy only *one* of the user conditions for it to be a match.
+In addition, when specifying multiple user conditions, you may optionally define `must_satify` with a value of either `any` or `all` (defaults to `all` if not specified). If `all`, the user must satisfy *all* of the user conditions for it to be a match. If `any`, the user must satisfy only *one* of the user conditions for it to be a match.
 
 For non-boolean conditions (everything that doesn't start with `is_`), you must specify the value as a quoted string starting with either `<` or `>`, depending if you want to match users above or below that threshold.
 
