@@ -79,7 +79,7 @@ Allowed match modifiers:
 * `regex` - interprets the match values as regular expressions instead of literal strings using the re2 library, [see here for details of supported syntax](http://code.google.com/p/re2/wiki/Syntax). For example, with `regex` modifier specified, `wut?` will match either "wut" or "wu". With `regex: false`, it would match only exactly "wut?". **If you are using regex, the match value(s) should almost certainly be quoted.**
 * Match types - You may only specify one of these at a time, they change how the pattern is matched against the text:
     * `full-exact` - only match if the *entire* string being checked matches the pattern exactly.
-    * `full-text` - only match if the *text* of the entire string matches the pattern exactly (allows extra spacing/punctuation on either side). For example, using `full-text`, the pattern `"lol"` will match "lol!", "lol...", etc.
+    * `full-text` - only match if the *text* of the entire string matches the pattern exactly (allows extra spacing/punctuation on either side). For example, using `full-text`, the pattern `"lol"` will match "lol!", "lol...", etc. (but not "lol that's hilarious").
     * `includes-word` - match if the text includes any of the *full words* specified in the pattern. For example, a pattern of `base` will match against "all your base", but not "I like baseball".
     * `includes` - match if the text includes the pattern at all, not only full words.
 
