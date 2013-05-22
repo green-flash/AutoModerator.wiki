@@ -44,14 +44,14 @@ Submissions from common meme and meme-generator sites.
 
 ## `standard: facebook links`
 
-Matches if a submission links to facebook, or a comment contains a facebook link (should generally be removed due to potential for revealing personal information).
+Matches if a submission links to facebook, or a comment contains a facebook link (should generally be removed due to potential for revealing personal information). To block only submissions, add `type: submission` to the condition.
 
     url+body: ["facebook\\.com", "fbcdn\\.net", "fb\\.com", "fb\\.me", "fbcdn-sphotos-.*?\\.akamaihd\\.net"]
     modifiers: regex
 
 ## `standard: amazon affiliate links`
 
-Matches submissions or comments linking to amazon with an affiliate link
+Matches submissions or comments linking to Amazon with an affiliate link. To block only submissions, add `type: submission` to the condition.
 
     url+body: "amazon\\.com.+?tag=[^&]+-20"
     modifiers:
@@ -69,21 +69,15 @@ Comments posted by the bots that post to alert that a particular submission or c
 
 *Definition kept secret to prevent being worked around*
 
-## `standard: gawker network sites`
-
-Submissions from sites in the Gawker network.
-
-    domain: [gawker.com, jalopnik.com, kotaku.com, kotaku.com.au, gizmodo.com, lifehacker.com, deadspin.com, io9.com, jezebel.com, gaw.kr, gawkerassets.com]
-
 ## `standard: gawker network links`
 
-Matches both submissions and comments linking to Gawker network sites.
+Matches both submissions and comments linking to Gawker network sites. To block only submissions, add `type: submission` to the condition.
 
     url+body: [gawker.com, jalopnik.com, kotaku.com, kotaku.com.au, gizmodo.com, lifehacker.com, deadspin.com, io9.com, jezebel.com, gaw.kr, gawkerassets.com]
 
 ## `standard: gaming referral sites`
 
-Submissions or comments including a link to common gaming-related referral sites (often spammed).
+Submissions or comments including a link to common gaming-related referral sites (often spammed). To block only submissions, add `type: submission` to the condition.
 
     url+body: ["\\b=LINKSHARE\\b", "\\bCJPID=", "bestbuy\\.com/\\S*[?&](CJPID|AID|PID)=", "beta\\.theshowdowneffect\\.com/\\S*[?&]ref=", "cheapshark\\.com/\\?", "codes4free\\.com/\\S*[?&]mn=", "ebay\\..+?/\\S*[?&](afepn|campid|pid=)", "epicfreeprizes\\.com/\\S*[?&]ref=", "fallensword\\.com/\\S*[?&]ref=", "free-steam-games\\.com/\\S*[?&]id=", "freeleaguecodes\\.com/\\S*ref=", "freeleaguecodes\\.com/ref", "freeleaguecodes\\.net/ref[?&]id=", "gamefly\\.com/\\S*[?&]adtrackingid=", "gamersgate\\.com/\\S*[?&]caff=", "gamestop\\.com/\\S*[?&](utm_source=linkshare|utm_medium=affiliate|utm_campaign=deeplink|sourceID=|cid=afl_|affID=)", "getfreesteamgames.net/\\S*[?&]id=", "go\\.microsoft\\.com/\\S*[?&]rrid=", "gog\\.com/\\S*[?&]pp=", "greenmangaming\\.com/\\S*[?&]gmgr=", "lnc\\.hr/", "marapets\\.com/\\S*[?&]id=", "microsoftstore\\.com/\\S*[?&]ClickID=", "mspointscodes.com/\\S*[?&]i=", "newegg\\.com/\\S*[?&](AID|PID)=", "origin\\.com/\\S*[?&](lssiteid=|sourceid=origin_aff_|c=)", "play-asia\\.com/\\S*SOap", "playhawken\\.com/\\S*[?&]ref=", "points2shop.com/\\S*[?&]ref=", "razerzone.com/\\S*[?&]rid=", "robertsspaceindustries\\.com/star-citizen/\\S*[?&]rid=", "signup\\.leagueoflegends\\.com/\\S*[?&]ref=", "steam-games-free\\.com/\\S*[?&]i=", "steam-refferals\\.com/\\S*[?&]id=", "steamcredits\\.com/\\S*[?&]id=", "steelseries\\.com/backtoschool\\S*[?&]code=", "strt\\.cc/\\S*[?&]ref=", "superpoints\\.org/\\S*[?&]ref=", "thegreatest\\.raidcall\\.com/ref/", "tigerdirect\\.com/\\S*[?&]AffiliateID=", "walmart\\.com/\\S*[?&](wmlspartner|veh=affsourceid=)", "waroftherosesthegame\\.com/\\S*[?&]ref=", "woobox\\.com/"]
     modifiers: regex
