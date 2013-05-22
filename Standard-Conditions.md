@@ -2,7 +2,7 @@
 
 This page lists all the available "standard conditions" that can be used as part of a condition by defining `standard`. Note that you may still define any other parts of the condition you like (such as `action`, `comment`, etc.), the `standard:` line is basically just replaced with whatever is shown below for that standard condition.
 
-To use the conditions on this page, **copy the line starting with `standard:` in the "header", do not copy the longer definition below**. The definition is just shown so you can see what you're including, you must use the `standard:` line to receive future changes automatically.
+To use the conditions on this page, **copy the line starting with `standard:` in the "header", do not copy the longer definition below**. The definition is shown if you are interested in exactly what you're including, but you must use the `standard:` line to receive future changes automatically.
 
 For example, to automatically remove all posts from video hosting sites, your condition should look like:
 
