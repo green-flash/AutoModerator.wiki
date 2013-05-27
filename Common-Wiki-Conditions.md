@@ -22,7 +22,7 @@ This is a basic example of a full wiki page with some of the most common conditi
     ---
         # Send an alert to modmail if anything gets 2+ reports
         reports: 2
-        modmail: The above item has received 2 reports, please investigate.
+        modmail: The above item has received 2+ reports, please investigate.
     ---
         # Automatically remove anything that gets 5+ reports and send modmail
         reports: 5
