@@ -10,9 +10,9 @@ For full details of AutoModerator's capabilities and configuration syntax, see t
 * **Conditions that remove things are checked first and override all other types**. So if you have a condition for "approve all submissions from YouTube" and one for "remove anything with 'please subscribe' in the title", a submission from YouTube with "please subscribe" in the title would be removed, not approved.
 * **Conditions must be separated by a single line made up of only 3 hyphens** (`---`). See "Basic Example" below for what a page with multiple conditions should look like.
 
-## Basic Example
+## Basic Example + Most Common Conditions
 
-This is a basic example of a full wiki page with an extremely common setup for smaller subreddits. The structure of your wiki page should be similar to this, even if you are using different conditions. Lines starting with `#` are comments, and do not have any effect on AutoModerator's behavior.
+This is a basic example of a full wiki page with some of the most common conditions. The structure of your wiki page should be similar to this, even if you are using different conditions. Lines starting with `#` are comments, and do not have any effect on AutoModerator's behavior.
 
     ###### If you edit this page, you must [click this link, then click "send"](http://www.reddit.com/message/compose/?to=AutoModerator&subject=yoursubreddit&message=update) to have AutoModerator re-load the rules from here
     ---
@@ -71,3 +71,17 @@ Automatically report comments if they contain particular words or phrases.
         type: comment
         body: [jabberwock, jubjub bird, frumious bandersnatch]
         action: report
+
+### Locking threads
+
+Automatically removes any future comments posted in the specified threads. To define this, you need to know the threads' `link_id`, which is the part of the url that comes after `/comments/`. For example, to lock the following three threads:
+
+* http://www.reddit.com/r/Games/comments/1c5glu/rockstar_has_made_official_spotify_and_itunes/
+* http://www.reddit.com/r/Games/comments/136gv6/one_of_the_best_screenshot_comparisons_ive_ever/
+* http://www.reddit.com/r/Games/comments/1a9t0e/simcity_modder_removes_always_online_forced/
+
+The condition would be:
+
+        # Locked threads
+        link_id: [1c5glu, 136gv6, 1a9t0e]
+        action: remove
