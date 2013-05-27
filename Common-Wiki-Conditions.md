@@ -63,14 +63,23 @@ Automatically remove everything posted by the specified users (commonly referred
         user: [shadowbanneduser, anotherbannedusername, remove_everything_from_this_guy]
         action: remove
 
-### Comment auto-reports
+### Word/phrase auto-reports or auto-removals
 
-Automatically report comments if they contain particular words or phrases.
+Automatically report or remove submissions or comments if they contain particular words or phrases. (Replace `report` with `remove` below to remove instead of reporting)
 
-        # Comment auto-reports
-        type: comment
-        body: [jabberwock, jubjub bird, frumious bandersnatch]
+        # Auto-reported words/phrases
+        title+body: [jabberwock, jubjub bird, frumious bandersnatch]
         action: report
+
+### Required title tags
+
+Automatically remove any submissions where the title does *not* include one of a required set of tags. For example, in a subreddit that requires one of the tags "[One]", "[Two]", or "[Three]" in the title:
+
+        # Required tags
+        title: ["[One]", "[Two]", "[Three]"]
+        modifiers: [inverse, includes]
+        action: remove
+        comment: Your submission has been automatically removed because the title does not include one of the required tags. Please check the sidebar for information about tagging your submission properly.
 
 ### Locking threads
 
