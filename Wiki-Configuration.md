@@ -209,7 +209,12 @@ To give every submission link flair text with the submitter's name:
 
 What action to take on any item that matches.
 
-Allowed values: `approve`, `remove`, `spam`, `report`
+Allowed values:
+
+* `approve` - approve a post that was filtered by the spam filter, or a reported post if `reports` is also set to at least 1.
+* `remove` - remove a post (without training the spam-filter, also referred to as "remove as ham" or "remove not spam")
+* `spam` - remove a post and also biases the spam-filter against the user/domain
+* `report` - report the post, so it will show up in the reports and modqueue pages for human mod review
 
 ### `type`
 
