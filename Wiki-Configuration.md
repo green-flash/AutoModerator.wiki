@@ -24,6 +24,7 @@ This page fully describes the capabilities of AutoModerator and syntax necessary
 * Most definitions for what to match should be in the form of a list, which is enclosed by `[` and `]` and comma-separated.
 * If your string contains any special characters (almost anything except a letter, number, space, `-`, `_`, or `.`), please enclose the string with quotes or double-quotes. If in doubt, it is safest to quote everything. **If using regex, you should almost always quote each item**.
 * If you need to escape anything (for regex checks or markdown in comments/modmail/messages), you need to use two backslashes instead of just one. For example, to escape an `*` you would do `\\*`.
+* Take care not to define the same thing twice - the YAML validator does not currently recognize this, and it will result in the second definition overriding the first one with no warning.
 
 ## "Standard conditions"
 
@@ -87,7 +88,7 @@ If a match type is not specified, the match subjects default to:
 
 * `author_flair_css_class` - `full-exact`
 * `author_flair_text` - `full-exact`
-* `domain` - `full-exact`
+* `domain` - a variant of `full-exact` that also matches subdomains. For example, if `table.com` is part of the check, this would also match a submission from `mobile.table.com`, but *not* one from `notable.com`.
 * `link_id` - `full-exact`
 * `media_user` - `full-exact`
 * `url` - `includes`
