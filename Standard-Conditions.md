@@ -8,6 +8,7 @@ For example, to automatically remove all posts from video hosting sites, your co
 
         standard: video hosting sites
         action: remove
+    ---
 
 To suggest new standard conditions or updates to existing ones, please [message Deimorz on reddit](http://www.reddit.com/message/compose?to=Deimorz&subject=AutoModerator+standard+conditions).
 
