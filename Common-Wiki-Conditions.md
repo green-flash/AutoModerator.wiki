@@ -12,7 +12,7 @@ For full details of AutoModerator's capabilities and configuration syntax, see t
 
 ## Basic Example + Most Common Conditions
 
-This is a basic example of a full wiki page with some of the most common conditions. The structure of your wiki page should be similar to this, even if you are using different conditions. Lines starting with `#` are comments, and do not have any effect on AutoModerator's behavior.
+This is a basic example of a full wiki page with some of the most common conditions. The structure of your wiki page should be similar to this, even if you are using different conditions. Lines starting with `#` are comments, and do not have any effect on AutoModerator's behavior. If you copy this example, make sure to change `yoursubreddit` in the link at the top to your subreddit's name.
 
     ###### If you edit this page, you must [click this link, then click "send"](http://www.reddit.com/message/compose/?to=AutoModerator&subject=yoursubreddit&message=update) to have AutoModerator re-load the rules from here
     ---
@@ -93,4 +93,15 @@ The condition would be:
 
         # Locked threads
         link_id: [1c5glu, 136gv6, 1a9t0e]
+        action: remove
+
+### Remove top-level comments shorter than X chars
+
+Removes any top-level comments (replies to the *submission*, not to other comments) shorter than a certain number of characters. The below example removes any comments shorter than 50 characters and *does not* count any spacing/punctuation on either side of the comment's text. If you want to include spacing/punctuation at the start/end, replace `full-text` with `full-exact`.
+
+        # Remove top-level comments shorter than 50 characters
+        type: comment
+        body: ".{0,49}"
+        modifiers: [full-text, regex]
+        is_reply: false
         action: remove
