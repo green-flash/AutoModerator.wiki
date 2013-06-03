@@ -61,7 +61,7 @@ Matches submissions or comments linking to Amazon with an affiliate link. To blo
 
 Submissions from common crowdfunding sites.
 
-    domain: [kickstarter.com, kck.st, indiegogo.com, igg.me]
+    domain: [kickstarter.com, kck.st, giveforward.com, indiegogo.com, igg.me]
 
 ## `standard: subredditdrama warning bots`
 
