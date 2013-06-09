@@ -248,3 +248,7 @@ To remove anything that gets at least 5 reports:
 ### `is_reply`
 
 Whether the comment is a top-level comment or not. If `false`, will match only top-level comments. If `true`, will match everything *except* top-level comments.
+
+### `ignore_blockquotes`
+
+If set to `true`, any text inside blockquotes (lines starting with "> ") will not be considered when checking for a match. Only relevant when checking against `body`.
