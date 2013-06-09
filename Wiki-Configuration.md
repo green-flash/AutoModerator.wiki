@@ -82,7 +82,9 @@ Allowed match modifiers:
     * `full-exact` - only match if the *entire* string being checked matches the pattern exactly.
     * `full-text` - only match if the *text* of the entire string matches the pattern exactly (allows extra spacing/punctuation on either side). For example, using `full-text`, the pattern `"lol"` will match "lol!", "lol...", etc. (but not "lol that's hilarious").
     * `includes-word` - match if the text includes any of the *full words* specified in the pattern. For example, a pattern of `base` will match against "all your base", but not "I like baseball".
-    * `includes` - match if the text includes the pattern at all, not only full words.
+    * `includes` - match if the text includes the pattern at all (not only full words).
+    * `starts-with` - match if the text starts with the pattern (not only full words).
+    * `ends-with` - match if the text ends with the pattern (not only full words).
 
 If a match type is not specified, the match subjects default to:
 
