@@ -3,4 +3,6 @@
 * [[Standard Conditions]] - conditions that can be "inherited" from for common usages
 * [[Wiki Configuration]] - full documentation for the wiki configuration system
 
+---
+
 * [[Setup]] - setup instructions to run your own instance of the bot, instead of /u/AutoModerator
