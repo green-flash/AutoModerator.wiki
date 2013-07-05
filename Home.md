@@ -5,4 +5,8 @@
 
 ---
 
-* [[Setup]] - setup instructions to run your own instance of the bot, instead of /u/AutoModerator
+* [[Setup]] - setup instructions to run your own instance of the bot, instead of using /u/AutoModerator
+
+---
+
+* [[Planned Features]] - notes about things that I may eventually implement
