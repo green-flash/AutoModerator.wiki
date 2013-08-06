@@ -203,7 +203,7 @@ To give a submission the link flair "[Video]" with css class "video" if it is fr
 
 Flair link-posts that don't have "xxx" in the title as 'yyy'
 
-    domain: self.switcharoo
+    domain: self.MYSUB
     title: "xxx"
     modifiers: inverse
     link_flair_text: "flaired as yyy"
@@ -216,7 +216,7 @@ To give every submission link flair text with the submitter's name:
 
 to give every text post a "meta" flair:
    
-    domain: self.switcharoo
+    domain: self.MYSUB
     link_flair_text: "meta post"
     link_flair_class: "meta"
 
