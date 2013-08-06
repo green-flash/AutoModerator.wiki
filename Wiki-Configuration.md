@@ -102,6 +102,7 @@ If a match type is not specified, the match subjects default to:
 ### Examples
 
 Flair link posts that don't have "xxx" in the title as 'yyy'
+
     domain: self.switcharoo
     title: "xxx"
     modifiers: inverse
