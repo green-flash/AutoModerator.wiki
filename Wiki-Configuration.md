@@ -101,6 +101,13 @@ If a match type is not specified, the match subjects default to:
 
 ### Examples
 
+Flair link posts that don't have "xxx" in the title as 'yyy'
+    domain: self.switcharoo
+    title: "xxx"
+    modifiers: inverse
+    link_flair_text: "flaired as yyy"
+    link_flair_class: "yyy"
+
 Remove comments by any user with a username containing "troll":
 
     user: "troll"
