@@ -101,14 +101,6 @@ If a match type is not specified, the match subjects default to:
 
 ### Examples
 
-Flair link posts that don't have "xxx" in the title as 'yyy'
-
-    domain: self.switcharoo
-    title: "xxx"
-    modifiers: inverse
-    link_flair_text: "flaired as yyy"
-    link_flair_class: "yyy"
-
 Remove comments by any user with a username containing "troll":
 
     user: "troll"
@@ -208,6 +200,15 @@ To give a submission the link flair "[Video]" with css class "video" if it is fr
     domain: [youtube.com, youtu.be]
     link_flair_text: "[Video]"
     link_flair_class: "video"
+
+Flair link-posts that don't have "xxx" in the title as 'yyy'
+
+    domain: self.switcharoo
+    title: "xxx"
+    modifiers: inverse
+    link_flair_text: "flaired as yyy"
+    link_flair_class: "yyy"
+
 
 To give every submission link flair text with the submitter's name:
 
