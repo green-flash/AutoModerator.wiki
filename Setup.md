@@ -3,7 +3,7 @@
 * [SQLAlchemy](http://pypi.python.org/pypi/SQLAlchemy) and a Python database driver:
   * [Psycopg for PostgreSQL](http://wiki.postgresql.org/wiki/Psycopg)
   * [MySQL-python for MySQL](http://pypi.python.org/pypi/MySQL-python/1.2.3)
-* [PyYAML](http://code.google.com/p/re2/wiki/Syntax)
+* [PyYAML](https://pypi.python.org/pypi/PyYAML)
 
 ## Regex library
 
