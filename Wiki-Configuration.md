@@ -214,6 +214,12 @@ To give every submission link flair text with the submitter's name:
 
     link_flair_text: "{{user}}"
 
+to give every text post a "meta" flair 
+   
+ domain: self.switcharoo
+    link_flair_text: "meta post"
+    link_flair_class: "meta"
+
 ## Other variables and allowed values
 
 ### `action`
