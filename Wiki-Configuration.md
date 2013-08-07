@@ -156,7 +156,7 @@ To approve any submission made by a user that's both over a year old and has ove
 
 AutoModerator can leave a distinguished comment, send a modmail, or a private message to the poster when a condition is matched (or any combination of those). This is done by specifying values for any of `comment`, `modmail`, and/or `message`. To set subject lines for messages or modmail, specify `modmail_subject` or `message_subject`. If not specified, the subject will be "AutoModerator notification".
 
-The text to post/send can be a simple string if it's only one line, or if the text spans multiple lines the value should just be `|` followed by the multi-line comment, which must be indented by at least one space.
+The text to post/send can be a simple string if it's only one line, or if the text spans multiple lines the value should just be `|` followed by the multi-line comment, which must be indented further than the initial line with the `|` by at least one space.
 
 For example, to remove and post a comment on every submission from tinypic asking the user to rehost it on imgur:
 
