@@ -115,6 +115,14 @@ Approve YouTube submissions if the title does *not* include "please subscribe":
         title: inverse
     action: approve
 
+
+Approve YouTube submissions if the title includes either "genuine" or "real":
+
+    domain: [youtube.com, youtu.be]
+    title: "genuine"
+    title: "real"
+    action: approve
+
 ## User conditions
 
 User conditions are conditions that must also be met by the poster (in addition to the match subject, if any) for the condition to be considered "matched". They are specified as a sub-dictionary, which must also include whether a particular condition is "less than" or "greater than" for most possibilities. Please see the examples below.
