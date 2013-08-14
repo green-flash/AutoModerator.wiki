@@ -181,6 +181,7 @@ There are a number of variables that can be used in comments/modmail/messages an
 
 * `{{body}}` - the full text of a comment or self-post that was matched.
 * `{{domain}}` - the domain of a submission that was matched.
+* `{{kind}}` - replaced with either "comment" or "submission" depending on the type of item that was matched.
 * `{{permalink}}` - permalink to the comment or submission that was matched. **Note:** if you do not manually include `{{permalink}}` anywhere in a modmail or message, it will automatically be put at the top of the message.
 * `{{subreddit}}` - the name of the subreddit.
 * `{{title}}` - the title of a submission that was matched.
