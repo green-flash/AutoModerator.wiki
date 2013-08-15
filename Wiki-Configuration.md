@@ -200,7 +200,7 @@ To receive a modmail telling you which word out of multiple possibilities a user
 
 ## Setting flair
 
-To set flair on a submission/comment that was matched or its author, specify any of `link_flair_text`, `link_flair_class`, `user_flair_text`, `user_flair_class`. **Note: flair classes will be converted to lowercase**. The same variables listed above may be used in flair.
+To set flair on a submission/comment that was matched or its author, specify any of `link_flair_text`, `link_flair_class`, `user_flair_text`, `user_flair_class`. **Note: flair classes will be converted to lowercase and if a flair is already set then it will not be overwritten**. The same variables listed above may be used in flair.
 
 ### Example:
 
