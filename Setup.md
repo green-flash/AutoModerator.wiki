@@ -1,4 +1,5 @@
 # Requirements
+* Python 2.7
 * [mellort / bboe's Python Reddit API Wrapper (PRAW)](http://pypi.python.org/pypi/praw)
 * [SQLAlchemy](http://pypi.python.org/pypi/SQLAlchemy) and a Python database driver:
   * [Psycopg for PostgreSQL](http://wiki.postgresql.org/wiki/Psycopg)
