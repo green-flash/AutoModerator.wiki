@@ -8,17 +8,17 @@ This page fully describes the capabilities of AutoModerator and syntax necessary
 
 ### Essential general knowledge
 
+* Multiple conditions must be separated by a line containing only three hyphens `---`.
 * **Removal conditions are checked first and override all other types**. For example, if you specify two rules for "remove images" and "approve everything", the end effect will be to remove images and approve everything else.
 * Removal conditions will never remove something that has already been approved by another moderator.
-* Approval conditions will never approve something posted by a shadowbanned user unless `is_shadowbanned: true` is specifically defined.
+* Approval conditions will never approve something posted by a shadowbanned user unless the condition specifically checks for their username (so you can approve posts from specific shadowbanned users)
 * Approval conditions will never re-approve a reported item unless `reports: 1` (or any higher value) is specified.
 * Approval conditions only apply to spam-filtered items (or only reports, if `reports:` was specified). Submissions that get through to /new on their own will not be approved.
-* AutoModerator is not case-sensitive. "TIL" will match both "TIL" and "til".
+* AutoModerator is not case-sensitive by default. By default, a rule looking for "TIL" will match both "TIL" and "til". If you do want case-sensitivity, use the `case-sensitive` [match modifier](#match-modifiers).
 
 ### Syntax
 
 * Conditions are defined using YAML. Please see [the official spec](http://www.yaml.org/spec/1.2/spec.html#Preview) if you need more detail than is available here.
-* Multiple conditions must be separated by a line containing only three hyphens `---`.
 * Conditions do not necessarily need to be indented, but if you indent with 4 spaces, the appearance will be much nicer when viewing the wiki page.
 * Anything after a `#` on a line (unless it's escaped or quoted) is considered a comment and will not be read. This allows you to use headings in the wiki page as comments on each rule.
 * Most definitions for what to match should be in the form of a list, which is enclosed by `[` and `]` and comma-separated.
@@ -76,6 +76,7 @@ Modifiers specified in `modifiers` are applied to match patterns (either individ
 
 Allowed match modifiers:
 
+* `case-sensitive` - makes it so that the match is dependent on capitalization matching as well.
 * `inverse` - makes it so the match will be true if the pattern does **not** match.
 * `regex` - interprets the match values as regular expressions instead of literal strings using the re2 library, [see here for details of supported syntax](http://code.google.com/p/re2/wiki/Syntax). For example, with `regex` modifier specified, `wut?` will match either "wut" or "wu". With `regex: false`, it would match only exactly "wut?". **If you are using regex, the match value(s) should almost certainly be quoted.**
 * Match types - You may only specify one of these at a time, they change how the pattern is matched against the text:
@@ -134,7 +135,6 @@ Allowed user conditions:
 * `comment_karma` - the user's comment karma
 * `combined_karma` - the user's combined karma (link karma + comment karma)
 * `is_gold` - whether the user has reddit gold
-* `is_shadowbanned` - whether the user is shadowbanned.
 * `rank` - one of `user`, `contributor` (approved submitter) or `moderator`
 
 In addition, when specifying multiple user conditions, you may optionally define `must_satisfy` with a value of either `any` or `all` (defaults to `all` if not specified). If `all`, the user must satisfy *all* of the user conditions for it to be a match. If `any`, the user must satisfy only *one* of the user conditions for it to be a match.
@@ -182,6 +182,9 @@ There are a number of variables that can be used in comments/modmail/messages an
 * `{{body}}` - the full text of a comment or self-post that was matched.
 * `{{domain}}` - the domain of a submission that was matched.
 * `{{kind}}` - replaced with either "comment" or "submission" depending on the type of item that was matched.
+* `{{media_user}}` - the user name on the embedded media site (YouTube user, etc.)
+* `{{media_title}}` -  the title on the embedded media site (YouTube video title, etc.)
+* `{{media_description}}` - the description on the embedded media site (YouTube video description, etc.)
 * `{{permalink}}` - permalink to the comment or submission that was matched. **Note:** if you do not manually include `{{permalink}}` anywhere in a modmail or message, it will automatically be put at the top of the message.
 * `{{subreddit}}` - the name of the subreddit.
 * `{{title}}` - the title of a submission that was matched.
@@ -262,6 +265,17 @@ Remove link posts that don't contain "xxx.com"
     modifiers: inverse
     action: remove
     comment: Your submission has been removed because it is from xxx.com.
+
+### `priority`
+
+Determines the order that conditions are checked in. Conditions are first divided into two groups:
+
+1. Ones that might result in a removal (so with `action` of either `remove` or `spam`)
+2. All other conditions
+
+Group #1 is always checked first, but inside each groups, conditions are first ordered by `priority` (higher `priority` first), and then by the number of requests involved in checking/performing that condition (less requests first).
+
+If not defined, conditions receive a default `priority` of zero, so `priority` of 1 will be performed before any undefined ones, 2 before 1, etc. Negative values are allowed as well, if you'd like to have conditions specifically performed *after* the undefined ones.
 
 ### `reports`
 
