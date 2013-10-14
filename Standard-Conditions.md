@@ -15,7 +15,7 @@ To suggest new standard conditions or updates to existing ones, please [message 
 
 Submissions from common image-host sites.
 
-    domain: [500px.com, abload.de, deviantart.com, deviantart.net, fav.me, fbcdn.net, flickr.com, forgifs.com, gifsoup.com, imageshack.us, imgclean.com, imgur.com, instagr.am, instagram.com, media.tumblr.com, min.us, minus.com, myimghost.com, photobucket.com, picsarus.com, puu.sh, staticflickr.com, tinypic.com, twitpic.com]
+    domain: [500px.com, abload.de, deviantart.com, deviantart.net, fav.me, fbcdn.net, flickr.com, forgifs.com, gifsoup.com, imageshack.us, imgclean.com, imgur.com, instagr.am, instagram.com, mediacru.sh, media.tumblr.com, min.us, minus.com, myimghost.com, photobucket.com, picsarus.com, puu.sh, staticflickr.com, tinypic.com, twitpic.com]
 
 ## `standard: direct image links`
 
@@ -34,7 +34,7 @@ Submissions from common streaming domains.
 
 Submissions from common video sites.
 
-    domain: [youtube.com, youtu.be, vimeo.com, dailymotion.com, liveleak.com]
+    domain: [youtube.com, youtu.be, vimeo.com, dailymotion.com, liveleak.com, mediacru.sh]
 
 ## `standard: meme generator sites`
 
