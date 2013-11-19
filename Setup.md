@@ -22,7 +22,7 @@ If you are confident that everyone that will be editing your bot's configuration
 
 If random, untrusted people may be adding and configuring your bot (as is the case with the main instance of AutoModerator), you need to use [the RE2 library](http://code.google.com/p/re2/), which is not vulnerable to catastrophic backtracking (at the cost of [some minor functionality losses](http://code.google.com/p/re2/wiki/Syntax)).
 
-To set up RE2: Follow [the installation instructions on pyre2's github](https://github.com/axiak/pyre2#installation). **Do not install pyre2 from PyPI, the version there is broken and will not work. You must install from github.**
+To set up RE2: Follow [the installation instructions on pyre2's github](https://github.com/axiak/pyre2#installation). **Do not install pyre2 by using pip or from PyPI, the version there is broken and will not work. You must install from github.**
 
 # Setup
 
