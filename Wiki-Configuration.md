@@ -273,7 +273,7 @@ Determines the order that conditions are checked in. Conditions are first divide
 1. Ones that might result in a removal (so with `action` of either `remove` or `spam`)
 2. All other conditions
 
-Group #1 is always checked first, but inside each groups, conditions are first ordered by `priority` (higher `priority` first), and then by the number of requests involved in checking/performing that condition (less requests first).
+Group #1 is always checked first, but inside each group, conditions are first ordered by descending `priority` (higher `priority` first), and then by ascending number of requests involved in checking/performing that condition (fewer requests first).
 
 If not defined, conditions receive a default `priority` of zero, so `priority` of 1 will be performed before any undefined ones, 2 before 1, etc. Negative values are allowed as well, if you'd like to have conditions specifically performed *after* the undefined ones.
 
