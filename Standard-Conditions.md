@@ -63,12 +63,6 @@ Submissions from common crowdfunding sites.
 
     domain: [kickstarter.com, kck.st, giveforward.com, indiegogo.com, igg.me]
 
-## `standard: subredditdrama warning bots`
-
-Comments posted by the bots that post to alert that a particular submission or comment was posted to /r/SubredditDrama.
-
-*Definition kept secret to prevent being worked around*
-
 ## `standard: gawker network links`
 
 Matches both submissions and comments linking to Gawker network sites. To block only submissions, add `type: submission` to the condition.
