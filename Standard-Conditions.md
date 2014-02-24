@@ -40,7 +40,7 @@ Submissions from common video sites.
 
 Submissions from common meme and meme-generator sites.
 
-    domain: [9gag.com, cheezburger.com, chzbgr.com, diylol.com, dropmeme.com, generatememes.com, imgflip.com, ismeme.com, livememe.com, makeameme.org, meme-generator.org, memecaptain.com, memecloud.net, memecreator.org, memecrunch.com, memedad.com, memegen.com, memegenerator.co, memegenerator.net, mememaker.net, memesly.com, memesnap.com, minimemes.net, pressit.co, qkme.me, quickmeme.com, ratemymeme.com, troll.me, weknowmemes.com, winmeme.com, wuzu.se]
+    domain: [9gag.com, cheezburger.com, chzbgr.com, diylol.com, dropmeme.com, generatememes.com, imgflip.com, ismeme.com, livememe.com, makeameme.org, meme-generator.org, memecaptain.com, memecenter.com, memecloud.net, memecreator.org, memecrunch.com, memedad.com, memegen.com, memegenerator.co, memegenerator.net, mememaker.net, memesly.com, memesnap.com, minimemes.net, pressit.co, qkme.me, quickmeme.com, ratemymeme.com, troll.me, weknowmemes.com, winmeme.com, wuzu.se]
 
 ## `standard: facebook links`
 
