@@ -28,7 +28,7 @@ Submissions pointing directly to an image file.
 
 Submissions from common streaming domains.
 
-    domain: [twitch.tv, livestream.com, hitbox.tv, justin.tv, own3d.tv, ustream.tv]
+    domain: [twitch.tv, livestream.com, azubu.tv, hitbox.tv, justin.tv, ustream.tv]
 
 ## `standard: video hosting sites`
 
