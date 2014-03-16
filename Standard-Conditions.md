@@ -53,7 +53,7 @@ Matches if a submission links to facebook, or a comment contains a facebook link
 
 Matches submissions or comments linking to Amazon with an affiliate link. To block only submissions, add `type: submission` to the condition.
 
-    url+body: "amazon\\.com\\S+?tag="
+    url+body: "amazon\\.(com|co\\.uk|ca)\\S+?tag="
     modifiers:
         url+body: regex
 
