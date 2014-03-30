@@ -259,13 +259,6 @@ To remove comments but not submissions posted by user Deimorz:
     user: Deimorz
     action: remove
 
-Remove link posts that don't contain "xxx.com"
-    domain: self.MYSUB
-    url: "xxx.com"
-    modifiers: inverse
-    action: remove
-    comment: Your submission has been removed because it is from xxx.com.
-
 ### `priority`
 
 Determines the order that conditions are checked in. Conditions are first divided into two groups:
