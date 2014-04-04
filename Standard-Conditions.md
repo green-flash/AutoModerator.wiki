@@ -46,7 +46,7 @@ Submissions from common meme and meme-generator sites.
 
 Matches if a submission links to facebook, or a comment contains a facebook link (should generally be removed due to potential for revealing personal information). To block only submissions, add `type: submission` to the condition.
 
-    url+body: ["facebook\\.com", "fbcdn\\.net", "fb\\.com", "fb\\.me", "fbcdn-sphotos-.*?\\.akamaihd\\.net"]
+    url+body: ["facebook\\.com", "fbcdn\\.net", "fb\\.com", "fb\\.me", "fbcdn-s?photos-.*?\\.akamaihd\\.net"]
     modifiers: regex
 
 ## `standard: amazon affiliate links`
