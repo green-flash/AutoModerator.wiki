@@ -52,6 +52,7 @@ Remove all submissions from the meme-generator sites (quickmeme, livememe, etc.)
 * `author_flair_text` - matches against the author's flair text
 * `author_flair_css_class` - matches against the author's flair css class
 * `link_id` - matches against the id of the submission that a comment was posted in. This allows setting conditions that apply only to particular submissions. The `link_id` is the part of the url that comes after `/comments/` - if the permalink to the post is `http://www.reddit.com/r/pics/comments/92dd8/test_post_please_ignore/`, the link_id is `92dd8`
+* `link_title` - matches against the title of the submission that a comment was posted in.
 
 You may specify any number of match subjects with their own patterns, but for the condition to match, **all** of the specified match subjects must satisfy their checks. That is, if you specify rules for both `domain:` and `user:`, the condition will only match if both of those are satisfied.
 
