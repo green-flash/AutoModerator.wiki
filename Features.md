@@ -11,7 +11,6 @@ For a list of features I plan to implement, see [[Planned Features]].
 * **Automatic alerts** - Can also send a mod-mail "alert" when anything matching certain criteria is seen in any of the queues. Allows you to receive a notification when something significant happens, but not necessarily have it removed or approved automatically. Most commonly used to send an alert when something reaches a certain number of reports.
 * **Approval/removal reason commenting/messaging** - Can either leave a (distinguished) comment in response to any item approved or removed, or message the submitter, explaining the reason for the action. An optional "check all conditions" mode will build a comment showing *all* conditions that were matched, instead of stopping as soon as one is matched. This can be important in strict subreddits, so that submitters know all the errors they need to correct before submitting again. Alternatively, the reason message can be sent to the mod-mail, to let the mods know that an action was taken and why.
 * **Mod-mail responding** - If any submitters that get filtered send a message to the mods before the bot approves their submission, it will respond to their mod-mail.
-* **Auto-reapprovals** - Automatically re-approve any submissions that were previously approved by a human moderator. Keeps track of the total number of reports that have been "cleared" this way, as well as the time period over which they were cleared. 
 
 # More About Conditions
 
