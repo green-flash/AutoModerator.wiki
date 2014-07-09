@@ -121,8 +121,7 @@ Approve YouTube submissions if the title does *not* include "please subscribe":
 Approve YouTube submissions if the title includes either "genuine" or "real":
 
     domain: [youtube.com, youtu.be]
-    title: "genuine"
-    title: "real"
+    title: ["genuine", "real"]
     action: approve
 
 ## User conditions
