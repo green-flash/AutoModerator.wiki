@@ -245,6 +245,23 @@ Allowed values:
 * `spam` - remove a post and also biases the spam-filter against the user/domain
 * `report` - report the post, so it will show up in the reports and modqueue pages for human mod review
 
+### `set_options`
+
+Can be used to set options on matching submissions. Valid options are `nsfw`, `contest`, and `sticky`. Can be either a list (to set multiple options) or a single option.
+
+#### Examples
+
+To set NSFW on any submission with "spoiler" or "spoilers" in the title:
+
+    title: ["spoiler", "spoilers"]
+    set_options: nsfw
+
+To sticky and set contest mode on any submission made by HypotheticalContestBot:
+
+    type: submission
+    user: HypotheticalContestBot
+    set_options: [sticky, contest]
+
 ### `type`
 
 Used to set whether the rule applies to only submissions, only comments, or both. Defaults to `both` if not specified, or to `submission` if applying to comments doesn't make sense (for example, a condition that only checks against domain).
@@ -290,3 +307,7 @@ Whether the comment is a top-level comment or not. If `false`, will match only t
 ### `ignore_blockquotes`
 
 If set to `true`, any text inside blockquotes (lines starting with "> ") will not be considered when checking for a match. Only relevant when checking against `body`.
+
+### `author_is_submitter`
+
+Whether the author of a comment is also the submitter of the thread they are commenting in (has the "[S]" tag on the site). If set to `true`, will only match if the author is the submitter, and if set to `false`, will only match if the author is *not* the submitter.
