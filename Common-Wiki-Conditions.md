@@ -97,11 +97,10 @@ The condition would be:
 
 ### Remove top-level comments shorter than X chars
 
-Removes any top-level comments (replies to the *submission*, not to other comments) shorter than a certain number of characters. The below example removes any comments shorter than 50 characters and *does not* count any spacing/punctuation on either side of the comment's text. If you want to include spacing/punctuation at the start/end, replace `full-text` with `full-exact`.
+Removes any top-level comments (replies to the *submission*, not to other comments) shorter than a certain number of characters. The below example removes any comments shorter than 50 characters and *does not* count any spacing/punctuation on either side of the comment's text.
 
         # Remove top-level comments shorter than 50 characters
         type: comment
-        body: ".{0,49}"
-        modifiers: [full-text, regex]
+        body_max_length: 49
         is_reply: false
         action: remove
