@@ -304,6 +304,21 @@ To remove anything that gets at least 5 reports:
 
 Whether the comment is a top-level comment or not. If `false`, will match only top-level comments. If `true`, will match everything *except* top-level comments.
 
+### `body_min_length` / `body_max_length`
+
+Used to set minimums and maximums lengths (number of characters) in the body of a submission or comment that will match the rule. Note that non-word characters (punctuation, spacing) on either end of the body will not be included in the count.
+
+When using these checks, make sure that you are thinking about them correctly. If you are writing a rule to remove comments shorter than a certain length (possibly in addition to other checks), you should be using `body_max_length` to define the **maximum length of a comment that should be removed**. It may seem like you should be using `body_min_length` since you are effectively trying to set a minimum length, but keep in mind that you're defining things that should be removed, not things that should get through.
+
+For example, if you want to remove all top-level comments shorter than 100 characters, the rule should be:
+
+    type: comment
+    is_reply: false
+    body_max_length: 99
+    action: remove
+
+Allowed values: any positive integer.
+
 ### `ignore_blockquotes`
 
 If set to `true`, any text inside blockquotes (lines starting with "> ") will not be considered when checking for a match. Only relevant when checking against `body`.
