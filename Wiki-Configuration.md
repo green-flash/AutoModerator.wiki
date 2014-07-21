@@ -321,7 +321,7 @@ Allowed values: any positive integer.
 
 ### `ignore_blockquotes`
 
-If set to `true`, any text inside blockquotes (lines starting with "> ") will not be considered when checking for a match. Only relevant when checking against `body`.
+If set to `true`, any text inside blockquotes (lines starting with "> ") will not be considered when checking for a match in `body`, and will not be included in the character-length for `body_min_length` and `body_max_length`.
 
 ### `author_is_submitter`
 
