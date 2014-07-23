@@ -129,6 +129,8 @@ Approve YouTube submissions if the title includes either "genuine" or "real":
 
 User conditions are conditions that must also be met by the poster (in addition to the match subject, if any) for the condition to be considered "matched". They are specified as a sub-dictionary, which must also include whether a particular condition is "less than" or "greater than" for most possibilities. Please see the examples below.
 
+Note that shadowbanned users will never satisfy any user condition check except `rank`.
+
 Allowed user conditions:
 
 * `account_age` - the age of the user's account in days
