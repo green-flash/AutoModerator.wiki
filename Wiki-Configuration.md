@@ -10,6 +10,7 @@ This page fully describes the capabilities of AutoModerator and syntax necessary
 
 * **CONDITIONS MUST BE SEPARATED BY A LINE CONTAINING ONLY 3 HYPHENS `---`.**
 * **Removal conditions are checked first and override all other types**. For example, if you specify two rules for "remove images" and "approve everything", the end effect will be to remove images and approve everything else.
+* Removal conditions and report conditions will never trigger on a post made by a moderator.
 * Removal conditions will never remove something that has already been approved by another moderator.
 * Approval conditions will never approve something posted by a shadowbanned user unless the condition specifically checks for their username (so you can approve posts from specific shadowbanned users)
 * Approval conditions will never re-approve a reported item unless `reports: 1` (or any higher value) is specified.
