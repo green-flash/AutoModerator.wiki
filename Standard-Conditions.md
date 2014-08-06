@@ -64,7 +64,7 @@ Matches submissions or comments linking to Amazon with an affiliate link. To blo
 
 Submissions from common crowdfunding sites.
 
-    domain: [kickstarter.com, kck.st, giveforward.com, indiegogo.com, igg.me, gofundme.com, totalgiving.co.uk]
+    domain: [kickstarter.com, kck.st, giveforward.com, indiegogo.com, igg.me, gofundme.com, totalgiving.co.uk, youcaring.com, youcaring.net, youcaring.org, petcaring.com]
 
 ## `standard: gawker network links`
 
