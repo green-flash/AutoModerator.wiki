@@ -4,7 +4,7 @@ This page describes how to activate AutoModerator in your subreddit and set up t
 
 ## Invite AutoModerator as a mod
 
-The first step is to invite AutoModerator to moderate your subreddit, from the "edit moderators" link in your sidebar. It is not necessary to give it full permissions (and recommended that you don't), but **ensure that AutoModerator has at least the "posts" and "wiki" permissions**, though "flair" is also necessary if you want it to be able to set flair, and "access" if you plan to have any conditions that check whether the user is an approved submitter.
+The first step is to invite AutoModerator to moderate your subreddit, from the "edit moderators" link in your sidebar. It is not necessary to give it full permissions (and recommended that you don't), but **ensure that AutoModerator has at least the "posts", "wiki", and "flair" permissions**, and "access" is also necessary if you plan to have any conditions that check whether the user is an approved submitter.
 
 ![Invite AutoModerator](http://i.imgur.com/9VGSdD5.png)
 
