@@ -21,7 +21,7 @@ Submissions from common image-host sites.
 
 Submissions pointing directly to an image file.
 
-    url: "\\.(jpe?g|png|gif)$"
+    url: "\\.(jpe?g|png|gifv?)$"
     modifiers: regex
 
 ## `standard: streaming sites`
@@ -64,7 +64,7 @@ Matches submissions or comments linking to Amazon with an affiliate link. To blo
 
 Submissions from common crowdfunding sites.
 
-    domain: [kickstarter.com, kck.st, giveforward.com, indiegogo.com, igg.me, gofundme.com, totalgiving.co.uk, youcaring.com, youcaring.net, youcaring.org, petcaring.com]
+    domain: [kickstarter.com, kck.st, giveforward.com, indiegogo.com, igg.me, gofundme.com, totalgiving.co.uk, youcaring.com, youcaring.net, youcaring.org, petcaring.com, redditmade.com]
 
 ## `standard: gawker network links`
 
