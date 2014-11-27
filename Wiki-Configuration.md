@@ -53,6 +53,7 @@ Remove all submissions from the meme-generator sites (quickmeme, livememe, etc.)
 * `author_flair_text` - matches against the author's flair text
 * `author_flair_css_class` - matches against the author's flair css class
 * `link_id` - matches against the id of the submission that a comment was posted in. This allows setting conditions that apply only to particular submissions. The `link_id` is the part of the url that comes after `/comments/` - if the permalink to the post is `http://www.reddit.com/r/pics/comments/92dd8/test_post_please_ignore/`, the link_id is `92dd8`
+* `parent_comment_id` - matches against the id of the comment that a comment is replying to.
 * `link_title` - matches against the title of the submission that a comment was posted in.
 
 You may specify any number of match subjects with their own patterns, but for the condition to match, **all** of the specified match subjects must satisfy their checks. That is, if you specify rules for both `domain:` and `user:`, the condition will only match if both of those are satisfied.
@@ -95,6 +96,7 @@ If a match type is not specified, the match subjects default to:
 * `author_flair_text` - `full-exact`
 * `domain` - a variant of `full-exact` that also matches subdomains. For example, if `table.com` is part of the check, this would also match a submission from `mobile.table.com`, but *not* one from `notable.com`.
 * `link_id` - `full-exact`
+* `parent_comment_id` - `full-exact`
 * `media_user` - `full-exact`
 * `url` - `includes`
 * `user` - `full-exact`
@@ -193,6 +195,7 @@ There are a number of variables that can be used in comments/modmail/messages an
 * `{{title}}` - the title of a submission that was matched.
 * `{{url}}` - the url of a submission that was matched.
 * `{{user}}` - the poster's username.
+* `{{link_id}}` - the link id for the matched item (id of the parent submission, if it was a comment).
 
 There is one other special type of variable, of the form `{{match-##}}` where `##` is a number. For regex matches, this will be replaced by the captured match group. If you don't know what that means, just know that in general, using `{{match-1}}` will be replaced with the word or phrase that matched.
 
