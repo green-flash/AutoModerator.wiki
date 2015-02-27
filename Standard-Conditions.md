@@ -21,7 +21,7 @@ Submissions from common image-host sites.
 
 Submissions pointing directly to an image file.
 
-    url: "\\.(jpe?g|png|gifv?)$"
+    url: "\\.(jpe?g|png|gifv?)(\\?\\S*)?$"
     modifiers: regex
 
 ## `standard: streaming sites`
