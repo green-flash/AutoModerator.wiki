@@ -72,11 +72,38 @@ Any change to the list of insults can be made in one place and does not need to 
 
 ### Combining several constants in one match condition
 
-(example to be added)
+AutoModConstants page:
+
+    light_insults: [jabberwock, jubjub bird, frumious bandersnatch]
+    heavy_insults: [coxcomb, wrinklewitch, maltworm]
+
+AutoModRules page:
+
+    body: ${heavy_insults}
+    user_conditions:
+        account_age: "> 9"
+    action: remove
+    ---
+    body: ${light_insults,heavy_insults}
+    user_conditions:
+        account_age: "< 10"
+    action: remove
+
+Generated AutoModerator page:
+
+    body: [coxcomb, wrinklewitch, maltworm]
+    user_conditions:
+        account_age: "> 9"
+    action: remove
+    ---
+    body: [jabberwock, jubjub bird, frumious bandersnatch, coxcomb, wrinklewitch, maltworm]
+    user_conditions:
+        account_age: "< 10"
+    action: remove
 
 ***
 
-### Using text fragment in many rules
+### Using same text fragment in many rules
 
 (example to be added)
 
