@@ -1,6 +1,8 @@
 ## Example scenarios for use of constants
 
-1. Similar rules with same comment/message text for resulting action
+***
+
+### Similar rules with same text for resulting action
 
 AutoModConstants page:
 
@@ -28,7 +30,9 @@ Generated AutoModerator page:
 
 Any change to the comment can be made in one place and does not need to be copypasted all over the place.
 
-### Similar rules with different actions for slightly different match conditions
+***
+
+### Different actions for slightly different match conditions
 
 AutoModConstants page:
 
@@ -64,14 +68,23 @@ Generated AutoModerator page:
 
 Any change to the list of insults can be made in one place and does not need to be copypasted all over the place.
 
+***
+
 ### Combining several constants in one match condition
 
 (example to be added)
 
+***
+
+### Using text fragment in many rules
+
+(example to be added)
+
+***
+
 ### Providing a separate wiki page for the most frequently edited parts. 
 
 Such a page can be more welcoming/understandable to noob mods than a fully fledged AutoModerator page
-
 
 
 ***
