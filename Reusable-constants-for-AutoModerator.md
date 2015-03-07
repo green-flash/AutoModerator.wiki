@@ -1,6 +1,6 @@
-## Some scenarios where using predefined constants can be helpful
+## Example scenarios for use of constants
 
-### Similar rules with same comment/message text for resulting action
+1. Similar rules with same comment/message text for resulting action
 
 AutoModConstants page:
 
