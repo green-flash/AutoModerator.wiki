@@ -31,38 +31,40 @@ AutoModConstants page:
     insults: ["coxcomb","wrinkle-witch","malt-worm"]
 
 AutoModRules page:
-    body: ${insults}
-    user_conditions:
-        account_age: "< 15"
-    report_reason: "insult by new user: {{match-1}}"
-    action: report
-    ---
-    body: ${insults}
-    user_conditions:
-        account_age: "< 5"
-    modmail: "insult by brandnew user /u/{{user}}: {{match-1}}"
-    action: remove
+    `body: ${insults}`
+    `user_conditions:`
+        `account_age: "< 15"`
+    `report_reason: "insult by new user: {{match-1}}"`
+    `action: report`
+    `---`
+    `body: ${insults}`
+    `user_conditions:`
+        `account_age: "< 5"`
+    `modmail: "insult by brandnew user /u/{{user}}: {{match-1}}"`
+    `action: remove`
 
 Generated AutoModerator page:
-    body: ["coxcomb","wrinkle-witch","malt-worm"]
-    user_conditions:
-        account_age: "< 15"
-    report_reason: "insult by new user: {{match-1}}"
-    action: report
-    ---
-    body: ["coxcomb","wrinkle-witch","malt-worm"]
-    user_conditions:
-        account_age: "< 5"
-    modmail: "insult by brandnew user /u/{{user}}: {{match-1}}"
-    action: remove
+    `body: ["coxcomb","wrinkle-witch","malt-worm"]`
+    `user_conditions:`
+        `account_age: "< 15"`
+    `report_reason: "insult by new user: {{match-1}}"`
+    `action: report`
+    `---`
+    `body: ["coxcomb","wrinkle-witch","malt-worm"]`
+    `user_conditions:`
+        `account_age: "< 5"`
+    `modmail: "insult by brandnew user /u/{{user}}: {{match-1}}"`
+    `action: remove`
 
 Any change to the list of insults can be made in one place and does not need to be copypasted all over the place.
 
 ### Combining several constants in one match condition
 
+(example to be added)
 
+### Providing a separate wiki page for the most frequently edited parts. 
 
-### Providing a separate wiki page for the most frequently edited parts. Such a page can be more welcoming/understandable to noob mods than a fully fledged AutoModerator page
+Such a page can be more welcoming/understandable to noob mods than a fully fledged AutoModerator page
 
 
 
