@@ -4,11 +4,11 @@
 
 AutoModConstants page:
 
-    soft_paywall_comment: This submission is behind a soft paywall. Please find an alternative source.
+    soft_paywall_comment: This submission is behind a soft paywall...
 
 AutoModRules page:
 
-    domain: [ft.com, latimes.com, telegraph.co.uk, independent.co.uk, bostonglobe.com]
+    domain: [ft.com, latimes.com, telegraph.co.uk, independent.co.uk]
     comment: ${soft_paywall_comment}
     ---
     domain: ["scmp.com"]
@@ -31,33 +31,36 @@ Any change to the comment can be made in one place and does not need to be copyp
 ### Similar rules with different actions for slightly different match conditions
 
 AutoModConstants page:
+
     insults: ["coxcomb","wrinkle-witch","malt-worm"]
 
 AutoModRules page:
-    `body: ${insults}`
-    `user_conditions:`
-        `account_age: "< 15"`
-    `report_reason: "insult by new user: {{match-1}}"`
-    `action: report`
-    `---`
-    `body: ${insults}`
-    `user_conditions:`
-        `account_age: "< 5"`
-    `modmail: "insult by brandnew user /u/{{user}}: {{match-1}}"`
-    `action: remove`
+
+    body: ${insults}
+    user_conditions:
+        account_age: "< 15"
+    report_reason: "insult by new user: {{match-1}}"
+    action: report
+    ---
+    body: ${insults}
+    user_conditions:
+        account_age: "< 5"
+    modmail: "insult by brandnew user /u/{{user}}: {{match-1}}"
+    action: remove
 
 Generated AutoModerator page:
-    `body: ["coxcomb","wrinkle-witch","malt-worm"]`
-    `user_conditions:`
-        `account_age: "< 15"`
-    `report_reason: "insult by new user: {{match-1}}"`
-    `action: report`
-    `---`
-    `body: ["coxcomb","wrinkle-witch","malt-worm"]`
-    `user_conditions:`
-        `account_age: "< 5"`
-    `modmail: "insult by brandnew user /u/{{user}}: {{match-1}}"`
-    `action: remove`
+
+    body: ["coxcomb","wrinkle-witch","malt-worm"]
+    user_conditions:
+        account_age: "< 15"
+    report_reason: "insult by new user: {{match-1}}"
+    action: report
+    ---
+    body: ["coxcomb","wrinkle-witch","malt-worm"]
+    user_conditions:
+        account_age: "< 5"
+    modmail: "insult by brandnew user /u/{{user}}: {{match-1}}"
+    action: remove
 
 Any change to the list of insults can be made in one place and does not need to be copypasted all over the place.
 
