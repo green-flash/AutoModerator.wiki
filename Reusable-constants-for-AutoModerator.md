@@ -3,9 +3,11 @@
 ### Similar rules with same comment/message text for resulting action
 
 AutoModConstants page:
+
     soft_paywall_comment: This submission is behind a soft paywall. Please find an alternative source.
 
 AutoModRules page:
+
     domain: [ft.com, latimes.com, telegraph.co.uk, independent.co.uk, bostonglobe.com]
     comment: ${soft_paywall_comment}
     ---
@@ -15,6 +17,7 @@ AutoModRules page:
     ---
 
 Generated AutoModerator page:
+
     domain: [ft.com, latimes.com, telegraph.co.uk, independent.co.uk, bostonglobe.com]
     comment: This submission is behind a soft paywall. Please find an alternative source.
     ---
